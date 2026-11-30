@@ -30,6 +30,12 @@
 - 项目详情：架构、代码入口、数据口径与项目边界。
 - 简历：可下载的一页 A4 PDF，也可用浏览器打印窗口另存。
 
+## 维护项目档案
+
+项目数据包含技术栈、事实数据、证据图、实现要点、验证范围和外部资源。[项目详情组件](src/pages/ProjectDetailPage.tsx)按项目标识读取这些字段。新增档案时可沿着 `#/projects` 列表和 `#/projects/<slug>` 详情核对分类、配图和证据链接。
+
+预览生产构建时，可直接打开详情页地址并刷新，检查静态站点下的路由和资源加载。打印简历前，在 `#/resume` 的浏览器打印预览中核对 A4 分页。
+
 ## GitHub Pages
 
 仓库已附 GitHub Actions workflow。将此目录内容推送到 GitHub 默认分支，并在仓库 Settings → Pages → Build and deployment → Source 选择 GitHub Actions，后续 push 会自动构建并发布。
