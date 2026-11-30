@@ -1,4 +1,5 @@
 import type { Project } from "../data/types";
+import { BuildReuseVisual } from "./BuildReuseVisual";
 
 type Props = {
   project: Project;
@@ -6,14 +7,16 @@ type Props = {
 };
 
 const visualLabels: Record<Project["visual"], string> = {
-  "ros-report": "SIMULATION RECORD / 20 RUNS",
-  "robot-system": "INTEGRATION MAP / TEAM REPOSITORY",
+  "robot-system": "CONTROL ARCHITECTURE / ROBOMASTER",
   gimbal: "CONTROL LOOP / SOURCE CONFIGURATION",
   firmware: "FIRMWARE LAB / 00—62",
   terminal: "TOOLING / TERMINAL INTERFACE",
+  knowledge: "KNOWLEDGE TOOL / RULE DESIGN",
+  "build-reuse": "UPSTREAM CONTRIBUTION / PR #4162",
 };
 
 export function ProjectVisual({ project, compact = false }: Props) {
+  if (project.visual === "build-reuse") return <BuildReuseVisual compact={compact} />;
   if (project.image) {
     return (
       <figure className={"project-visual project-visual--image" + (compact ? " is-compact" : "")}>
@@ -45,12 +48,12 @@ export function ProjectVisual({ project, compact = false }: Props) {
           <span className="map-line map-line--vertical" />
           <div className="map-node map-node--chassis">CHASSIS</div>
           <div className="map-node map-node--gimbal">GIMBAL</div>
-          <div className="map-node map-node--launcher">LAUNCHER</div>
+          <div className="map-node map-node--launcher">{project.slug === "rm2027-sentinel" ? "VISION" : "LAUNCHER"}</div>
           <div className="map-core">
-            <span>HERO</span>
-            <strong>integrated<br />demo</strong>
+            <span>{project.slug === "rm2027-sentinel" ? "SENTRY" : "INFANTRY"}</span>
+            <strong>STM32<br />FreeRTOS</strong>
           </div>
-          <div className="map-caption">C · CMAKE · UART / RTT · OPENOCD</div>
+          <div className="map-caption">CAN · BMI088 · PID · UART / DMA</div>
         </div>
       )}
       {project.visual === "gimbal" && (
@@ -74,6 +77,17 @@ export function ProjectVisual({ project, compact = false }: Props) {
             <span>GPIO</span><span>TIM / PWM</span><span>UART</span><span>ADC + DMA</span><span>FreeRTOS</span><span>CAN</span>
           </div>
           <div className="firmware-foot">REGISTERS <b>↔</b> HAL <i>·</i> 63 EXPERIMENT DIRECTORIES</div>
+        </div>
+      )}
+      {project.visual === "knowledge" && (
+        <div className="knowledge-map">
+          <span>RM TECHNICAL NOTES</span>
+          <div className="knowledge-stages">
+            <div>技术主题<small>SENTRY / CONTROL</small></div>
+            <div>方案归纳<small>CAUSE / SOLUTION</small></div>
+            <div>问题进展<small>FOLLOW-UP RULES</small></div>
+          </div>
+          <p>哨兵优先 · 过滤闲聊 · 连续追踪规则迭代中</p>
         </div>
       )}
       {project.visual === "terminal" && (

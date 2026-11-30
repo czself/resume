@@ -1,0 +1,82 @@
+/* A single reading column on screen and A4 paper. */
+.footer-contact-block { min-width: 0; }
+.footer-emails { display: grid; gap: 7px; padding: 12px 18px 0; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.resume-sheet { max-width: 900px; padding: 42px 52px; background: #fff; font-family: Arial, "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+.resume-header { justify-content: space-between; gap: 14px; padding-bottom: 15px; }
+.resume-header h1 { margin: 0; color: #172333; font-size: 38px; line-height: 1.2; letter-spacing: .07em; }
+.resume-header p { font-size: 12px; }
+.resume-contact { display: grid; gap: 5px; padding-block: 10px 12px; font-family: Arial, "Noto Sans CJK SC", sans-serif; font-size: 11px; }
+.resume-contact-row { display: flex; flex-wrap: wrap; column-gap: 19px; row-gap: 4px; }
+.resume-contact a { overflow-wrap: anywhere; }
+.resume-section { padding-top: 15px; }
+.resume-section h2 { margin-bottom: 8px; padding: 0 0 5px; border-left: 0; border-bottom: 1px solid #cbd3de; font-size: 14px; }
+.resume-section > p, .resume-skills p, .resume-project ul { color: #27313e; font-size: 12px; line-height: 1.7; }
+.resume-education { gap: 12px; font-size: 12px; }
+.resume-projects { gap: 12px; }
+.resume-project { border: 0; padding: 0; }
+.resume-project-heading { gap: 9px 16px; margin-bottom: 4px; }
+.resume-project-heading strong { color: #172333; font-size: 13px; }
+.resume-project-heading span { color: #536073; font: 10px Arial, "Noto Sans CJK SC", sans-serif; }
+.resume-project ul { padding-left: 17px; list-style: disc; }
+.resume-project li { padding-left: 1px; }
+.resume-section > .resume-extra { margin-top: 9px; }
+.resume-awards { gap: 4px; }
+.resume-award { align-items: baseline; gap: 13px; font-size: 12px; }
+.resume-award strong { min-width: 0; padding: 0; border: 0; background: transparent; color: #172333; white-space: nowrap; }
+.resume-award span { color: #27313e; }
+.resume-section > .resume-training-date { color: #536073; font-size: 10px; }
+.resume-skills { gap: 3px; }
+.resume-actions { flex-wrap: wrap; }
+.resume-note a { margin-inline: 3px; color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+.resume-open-source a { color: #263e62; text-decoration: underline; text-underline-offset: 2px; }
+.knowledge-map { min-height: 207px; display: grid; align-content: center; gap: 18px; padding: 24px; font: 10px var(--mono); }
+.knowledge-map > span { color: var(--quiet); font-size: 8px; letter-spacing: .1em; }
+.knowledge-stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.knowledge-stages > div { display: grid; align-content: center; gap: 11px; min-height: 78px; padding: 12px 6px; border: 1px solid #435c80; text-align: center; color: #c9dcfa; }
+.knowledge-stages small { font-size: 7px; color: #8fa1be; }
+.knowledge-map > p { margin: 0; color: #9cabc1; font-size: 9px; line-height: 1.6; }
+.detail-visual .knowledge-map { min-height: 280px; padding: 36px; }
+@media (max-width: 680px) {
+  .resume-sheet { padding: 25px 18px; }
+  .resume-header { align-items: flex-start; flex-direction: column; gap: 7px; }
+  .resume-header h1 { font-size: 32px; }
+  .resume-header p { font-size: 11px; line-height: 1.65; }
+  .resume-contact { font-size: 10px; }
+  .resume-contact-row { column-gap: 12px; }
+  .resume-education { flex-direction: column; gap: 4px; }
+  .resume-project-heading { flex-direction: column; gap: 4px; align-items: flex-start; }
+  .resume-award { gap: 4px 9px; }
+  .resume-actions { gap: 7px; }
+  .resume-actions .button { padding-inline: 12px; }
+  .knowledge-map { padding-inline: 15px; }
+  .knowledge-stages { gap: 7px; }
+  .detail-visual .knowledge-map { padding-inline: 20px; }
+}
+@media print {
+  @page { size: A4; margin: 11mm 12mm; }
+  .resume-sheet { padding: 0; }
+  .resume-header { flex-direction: row; align-items: baseline; padding-bottom: 8px; }
+  .resume-header h1 { font-size: 25pt; }
+  .resume-header p { font-size: 10pt; }
+  .resume-contact { gap: 3px; padding-block: 7px 8px; font-size: 9pt; }
+  .resume-contact-row { column-gap: 17px; }
+  .resume-section { padding-top: 8px; break-inside: auto; }
+  .resume-section h2 { margin-bottom: 5px; padding-bottom: 3px; font-size: 11pt; break-after: avoid; }
+  .resume-education { flex-direction: row; font-size: 10pt; }
+  .resume-section > p, .resume-skills p, .resume-project ul { font-size: 10pt; line-height: 1.45; }
+  .resume-projects { gap: 8px; }
+  .resume-project { break-inside: avoid; }
+  .resume-project-heading { flex-direction: row; align-items: baseline; margin-bottom: 3px; }
+  .resume-project-heading strong { font-size: 10.5pt; }
+  .resume-project-heading span { font-size: 9pt; }
+  .resume-section > .resume-extra { margin-top: 6px; font-size: 9.5pt; }
+  .resume-awards { gap: 2px; }
+  .resume-award { flex-wrap: nowrap; gap: 12px; font-size: 10pt; }
+  .resume-section > .resume-training-date { font-size: 9pt; }
+  .resume-skills { gap: 2px; }
+  .resume-page:not(.resume-page--full) .resume-section { padding-top: 6px; }
+  .resume-page:not(.resume-page--full) .resume-section > p,
+  .resume-page:not(.resume-page--full) .resume-skills p,
+  .resume-page:not(.resume-page--full) .resume-project ul { line-height: 1.4; }
+  .resume-page:not(.resume-page--full) .resume-projects { gap: 6px; }
+}

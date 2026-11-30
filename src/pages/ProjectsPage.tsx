@@ -1,49 +1,37 @@
 import { useMemo, useState } from "react";
+import { Link } from "react-router";
 import { ProjectCard } from "../components/ProjectCard";
-import { projects } from "../data/projects";
-import type { ProjectCategory } from "../data/types";
+import { portfolioProjects } from "../data/projects";
 
-const filters: { key: "All" | ProjectCategory; label: string }[] = [
+const filters = [
   { key: "All", label: "全部项目" },
+  { key: "RM", label: "RoboMaster" },
   { key: "Robotics", label: "机器人" },
   { key: "Embedded", label: "嵌入式" },
-  { key: "Tools", label: "开发工具" },
-];
+  { key: "OpenSource", label: "开源贡献" },
+] as const;
+type Filter = (typeof filters)[number]["key"];
+function matchesFilter(slug: string, category: string, filter: Filter) {
+  return filter === "All" || (filter === "RM" ? slug.startsWith("rm202") : category === filter);
+}
 
 export function ProjectsPage() {
-  const [activeFilter, setActiveFilter] = useState<(typeof filters)[number]["key"]>("All");
-  const visibleProjects = useMemo(
-    () => activeFilter === "All" ? projects : projects.filter((project) => project.category === activeFilter),
-    [activeFilter],
-  );
+  const [activeFilter, setActiveFilter] = useState<Filter>("All");
+  const [query, setQuery] = useState("");
+  const visibleProjects = useMemo(() => {
+    const search = query.trim().toLocaleLowerCase();
+    return portfolioProjects.filter(project => matchesFilter(project.slug, project.category, activeFilter) && (!search || [project.title, project.subtitle, project.summary, ...project.technologies].join(" ").toLocaleLowerCase().includes(search)));
+  }, [activeFilter, query]);
 
   return (
-    <div className="page-shell section-wrap">
-      <div className="page-heading">
-        <div className="section-index"><span>01—05</span><i /> PROJECT ARCHIVE</div>
-        <h1>项目档案<span className="accent-dot">.</span></h1>
-        <p>每一页都指向真实仓库、源代码或验证记录。选择方向，浏览工程细节。</p>
-      </div>
-      <div className="project-filter" role="group" aria-label="按项目方向筛选">
-        {filters.map((filter) => {
-          const count = filter.key === "All" ? projects.length : projects.filter((project) => project.category === filter.key).length;
-          return (
-            <button
-              type="button"
-              key={filter.key}
-              className={activeFilter === filter.key ? "filter-button is-active" : "filter-button"}
-              aria-pressed={activeFilter === filter.key}
-              onClick={() => setActiveFilter(filter.key)}
-            >
-              {filter.label}<span>{String(count).padStart(2, "0")}</span>
-            </button>
-          );
-        })}
-      </div>
-      <div className="project-grid project-grid--archive" aria-live="polite">
-        {visibleProjects.map((project) => <ProjectCard key={project.slug} project={project} />)}
-      </div>
-      <p className="archive-note">项目文字根据代码、公开提交及仓库文档整理；体验数据只在原始验证范围内解释。</p>
+    <div className="page-shell section-wrap projects-page">
+      <div className="page-heading"><h1>项目经历</h1><p>重点展示 RoboMaster 电控，补充机器人项目与开源贡献。</p></div>
+      <div className="archive-intro"><span>共 {portfolioProjects.length} 个项目，按方向或技术关键词筛选</span><Link className="text-link" to="/evidence">技术与测试资料 <span aria-hidden="true">↗</span></Link></div>
+      <div className="archive-controls"><div className="project-filter" role="group" aria-label="按项目方向筛选">{filters.map(filter => <button type="button" key={filter.key} className={activeFilter === filter.key ? "filter-button is-active" : "filter-button"} aria-pressed={activeFilter === filter.key} onClick={() => setActiveFilter(filter.key)}>{filter.label}<span>{String(portfolioProjects.filter(project => matchesFilter(project.slug, project.category, filter.key)).length).padStart(2, "0")}</span></button>)}</div><label className="project-search"><span>搜索项目或技术</span><input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="如 STM32、CMake、4162" /></label></div>
+      <p className="archive-count" role="status">共 {visibleProjects.length} 个项目{query.trim() && ` · 搜索“${query.trim()}”`}</p>
+      <div className="project-grid project-grid--archive">{visibleProjects.map(project => <ProjectCard key={project.slug} project={project} />)}</div>
+      {visibleProjects.length === 0 && <div className="archive-empty"><h2>暂未找到匹配项目</h2><p>可以换一个技术关键词，或重置筛选查看全部项目。</p><button type="button" className="button button-quiet" onClick={() => { setActiveFilter("All"); setQuery(""); }}>重置筛选</button></div>}
+      <p className="archive-note">各项目附有代码与测试记录，可查看实现细节和当前进展。</p>
     </div>
   );
 }

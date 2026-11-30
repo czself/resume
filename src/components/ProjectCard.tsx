@@ -1,27 +1,26 @@
 import { Link } from "react-router";
 import type { Project } from "../data/types";
-import { ProjectVisual } from "./ProjectVisual";
+import { recruiterProjects } from "../data/recruiter";
 
 export function ProjectCard({ project, compact = false }: { project: Project; compact?: boolean }) {
+  const brief = recruiterProjects[project.slug];
+  const tools = brief?.technologies ?? project.technologies.slice(0, 5);
   return (
-    <article className={"project-card" + (compact ? " project-card--compact" : "")}>
-      <Link className="project-card-visual-link" to={"/projects/" + project.slug} aria-label={"查看项目：" + project.title}>
-        <ProjectVisual project={project} compact />
-      </Link>
+    <article className={"project-card recruiter-project-card" + (compact ? " project-card--compact" : "")}>
       <div className="project-card-body">
-        <div className="project-card-meta">
-          <span>{project.index} / {project.category}</span>
-          <span>{project.year}</span>
+        <div className="project-entry-heading">
+          <h3><Link to={"/projects/" + project.slug}>{project.title}</Link></h3>
+          <span>{brief?.role ?? project.subtitle}</span>
         </div>
-        <h3><Link to={"/projects/" + project.slug}>{project.title}</Link></h3>
-        <p className="project-card-subtitle">{project.subtitle}</p>
-        <p className="project-card-summary">{project.summary}</p>
-        <div className="tag-row">
-          {project.technologies.slice(0, 5).map((tag) => <span className="tag" key={tag}>{tag}</span>)}
+        <p className="project-card-summary">{brief?.summary ?? project.summary}{brief && " " + brief.result}</p>
+        <div className="project-card-footer">
+          <ul className="project-entry-pills" aria-label="核心技术栈">
+            {tools.map(tech => <li key={tech}>{tech}</li>)}
+          </ul>
+          <Link className="project-entry-cta" to={"/projects/" + project.slug}>
+            详情 <span aria-hidden="true">↗</span>
+          </Link>
         </div>
-        <Link className="text-link project-card-link" to={"/projects/" + project.slug}>
-          阅读项目记录 <span aria-hidden="true">↗</span>
-        </Link>
       </div>
     </article>
   );

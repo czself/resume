@@ -1,177 +1,274 @@
+import { useState } from "react";
 import { Link } from "react-router";
+import { ControlExplorer } from "../components/ControlExplorer";
 import { ProjectCard } from "../components/ProjectCard";
-import { featuredProjects, projects } from "../data/projects";
+import { ProjectVisual } from "../components/ProjectVisual";
+import { TrainingCertificate } from "../components/TrainingCertificate";
+import { publicAsset, resumeDocumentVersion } from "../data/assets";
+import { campusExperience, certifications } from "../data/achievements";
+import { gazeboContribution } from "../data/open-source";
+import { projects } from "../data/projects";
 import { profile } from "../data/profile";
-import { skillGroups } from "../data/skills";
-import { publicAsset } from "../data/assets";
 
-const selectedProjects = featuredProjects.slice(1);
-const leadProject = projects[0];
+const selectedSlugs = ["rm2027-sentinel", "rm2026-infantry", "stm32-freertos-labs", "smart-community-ros"];
 
 export function HomePage() {
+  const [copiedField, setCopiedField] = useState<string | null>(null);
+  const selectedProjects = selectedSlugs.map(slug => projects.find(project => project.slug === slug)!);
+
+  async function copyText(label: string, value: string) {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopiedField(label);
+      window.setTimeout(() => {
+        setCopiedField(current => (current === label ? null : current));
+      }, 1800);
+    } catch {
+      // Clipboard API unavailable; fall back silently.
+    }
+  }
+
   return (
-    <>
-      <section className="hero hero--cover section-wrap" id="top">
-        <div className="hero-copy hero-copy--cover">
-          <div className="hero-overline hero-overline--cover">
-            <span className="status-pulse" aria-hidden="true" />
-            <span>OPEN TO INTERNSHIP</span>
-            <span className="hero-overline-year">2029 GRADUATE · CITY FLEXIBLE</span>
+    <div className="personal-home section-wrap">
+      <section className="hero-editorial" aria-labelledby="personal-name">
+        <div className="hero-grid">
+          <div className="hero-main">
+            <div className="hero-eyebrow">
+              <span className="status-dot" aria-hidden="true" />
+              <span>{profile.availability} · {profile.target}</span>
+            </div>
+            <h1 id="personal-name">
+              施震<span className="name-sub">Shi Zhen</span>
+            </h1>
+            <p className="hero-slogan">从 STM32 底层固件，到整车实时控制与自主导航。</p>
+            <p className="hero-lead">
+              豫章师范学院软件工程本科（2029届）。独立完成 <strong>9 路电机步兵整车电控</strong> 与实机联调，编写并验证 <strong>68 讲 STM32 双轨与 OTA 课程</strong>，现推进哨兵 ROS2 自瞄与导航集成。{profile.location}，{profile.internshipSchedule}。
+            </p>
+            <div className="personal-actions">
+              <a
+                className="action-btn action-btn--primary"
+                href={publicAsset(`resume.pdf?v=${resumeDocumentVersion}`)}
+                download="施震-RoboMaster电控重点简历.pdf"
+              >
+                下载一页简历 PDF <span aria-hidden="true">↓</span>
+              </a>
+              <Link className="action-btn" to="/resume">在线简历</Link>
+              <a className="action-btn action-btn--ghost" href={profile.github} target="_blank" rel="noreferrer">
+                GitHub <span aria-hidden="true">↗</span>
+              </a>
+              <a className="action-btn action-btn--ghost" href={profile.gitee} target="_blank" rel="noreferrer">
+                Gitee <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <div className="personal-contact">
+              <span className="contact-item">
+                <a href={"mailto:" + profile.emails[1]}>{profile.emails[1]}</a>
+                <button type="button" className="copy-chip" onClick={() => copyText("email", profile.emails[1])} aria-label="复制邮箱">
+                  {copiedField === "email" ? "已复制 ✓" : "复制"}
+                </button>
+              </span>
+              <span className="contact-divider" aria-hidden="true">·</span>
+              <span className="contact-item">
+                <a href={"tel:" + profile.phone}>{profile.phone}</a>
+                <button type="button" className="copy-chip" onClick={() => copyText("phone", profile.phone)} aria-label="复制手机号">
+                  {copiedField === "phone" ? "已复制 ✓" : "复制"}
+                </button>
+              </span>
+            </div>
           </div>
-          <p className="hero-greeting">你好，我是</p>
-          <h1 className="hero-name">施震<span>.</span></h1>
-          <p className="hero-role">嵌入式 <i>×</i> 机器人软件</p>
-          <p className="hero-intro hero-intro--cover">软件工程专业在读，关注嵌入式控制、机器人系统与视觉应用。把驱动、通信、控制和任务串起来，也把结果和边界写清楚。</p>
-          <div className="hero-actions">
-            <Link className="button button-primary" to="/projects">看项目案例 <span aria-hidden="true">↗</span></Link>
-            <Link className="button button-quiet" to="/resume">打开简历 <span aria-hidden="true">↗</span></Link>
-          </div>
-          <div className="hero-meta hero-meta--cover">
-            <div><span>EDUCATION</span><strong>{profile.education}</strong></div>
-            <div><span>GRADUATION</span><strong>{profile.graduation}</strong></div>
-            <div><span>LOCATION</span><strong>{profile.location}</strong></div>
-          </div>
+
+          <aside className="hero-stack-card" aria-label="机器人软硬件架构总览">
+            <div className="stack-card-head">
+              <span className="stack-card-label">FULL-STACK ROBOTICS</span>
+              <span className="stack-card-status">VERIFIED</span>
+            </div>
+            <ol className="stack-layers">
+              <li>
+                <span className="layer-tag">L4 · AUTONOMY</span>
+                <strong>ROS2 · Point-LIO · small_gicp · Nav2</strong>
+                <p>自瞄联调 · 全向路径跟踪 · 红外/双视角实车视觉</p>
+              </li>
+              <li>
+                <span className="layer-tag">L3 · BRIDGE</span>
+                <strong>UART / DMA · CRC16 · 异步帧留存</strong>
+                <p>上下位机高速通信 · 位姿同步 · 离线重放调试</p>
+              </li>
+              <li>
+                <span className="layer-tag">L2 · REAL-TIME CONTROL</span>
+                <strong>STM32F407 · FreeRTOS · CAN 1Mbps</strong>
+                <p>9 路电机闭环 · 串级 PID · Yaw 前馈 · 旋转优先分配</p>
+              </li>
+              <li>
+                <span className="layer-tag">L1 · FIRMWARE &amp; OTA</span>
+                <strong>寄存器 / HAL 双轨 · Bootloader IAP</strong>
+                <p>VTOR / MSP 跳转 · UART / CAN / LoRa 三通道 OTA</p>
+              </li>
+            </ol>
+          </aside>
         </div>
 
-        <aside className="hero-stage" aria-label="机器人巡检仿真项目预览">
-          <div className="stage-orbit stage-orbit--one" aria-hidden="true" />
-          <div className="stage-orbit stage-orbit--two" aria-hidden="true" />
-          <div className="stage-coordinate stage-coordinate--top">MAP_FRAME / ODOM</div>
-          <figure className="stage-window">
-            <div className="stage-window-bar">
-              <span className="stage-window-mark"><i /><i /><i /></span>
-              <span>GAZEBO SIMULATION / POINT_02</span>
-              <span className="stage-live"><b /> CAPTURE</span>
-            </div>
-            <img src={publicAsset("projects/sim-person-detection.png")} alt="Gazebo 巡检仿真中的人物检测画面" />
-            <figcaption><span>PERCEPTION PIPELINE</span><span>DETECTION + MULTI-FRAME OCR</span></figcaption>
-          </figure>
-          <div className="stage-readout stage-readout--top"><span>VALIDATION RUNS</span><strong>20<span>×</span></strong><small>frozen-source trials</small></div>
-          <div className="stage-profile">
-            <img src={publicAsset("avatar.webp")} alt="施震的机器人主题头像插画" />
-            <span><strong>SHI ZHEN</strong><small>EMBEDDED · ROBOTICS</small></span>
-            <b>czself</b>
+        <div className="hero-metrics" aria-label="核心成果指标">
+          <div className="metric-item">
+            <span className="metric-eyebrow">ROBOMASTER</span>
+            <strong>全国 16 强 / 32 强</strong>
+            <p>1v1 &amp; 3v3 独立整车电控实机交付</p>
           </div>
-          <div className="stage-coordinate stage-coordinate--bottom">SIMULATION EVIDENCE<br />NOT FIELD FOOTAGE</div>
-        </aside>
+          <div className="metric-item">
+            <span className="metric-eyebrow">OPEN SOURCE</span>
+            <strong>Gazebo PR #4162</strong>
+            <p>上游 main 已合并 · 构建提速 5%–7%</p>
+          </div>
+          <div className="metric-item">
+            <span className="metric-eyebrow">FIRMWARE &amp; OTA</span>
+            <strong>68 讲双轨课程</strong>
+            <p>独立编写并验证 · Bootloader &amp; 三通道 OTA</p>
+          </div>
+          <div className="metric-item">
+            <span className="metric-eyebrow">SIM &amp; REAL CAR</span>
+            <strong>19 + 57 项单测</strong>
+            <p>智慧社区省赛一等奖 &amp; 国赛实车代码</p>
+          </div>
+        </div>
       </section>
 
-      <section className="proof-strip section-wrap" aria-label="项目与代码概览">
-        <div className="proof-intro"><span>AT A GLANCE</span><strong>项目记录<br />来自代码。</strong></div>
-        <div className="proof-metric"><strong>05</strong><span>精选仓库项目</span><small>机器人 · 嵌入式 · 工具</small></div>
-        <div className="proof-metric"><strong>20<span>轮</span></strong><span>仿真运行审计</span><small>成功与失败都保留</small></div>
-        <div className="proof-metric"><strong>63</strong><span>STM32 实验目录</span><small>寄存器 / HAL / FreeRTOS</small></div>
-        <div className="proof-metric"><strong>03</strong><span>战队仓库个人提交</span><small>按提交记录核实范围</small></div>
+      <section className="home-section" aria-labelledby="skills-heading">
+        <div className="home-section-head">
+          <span className="home-section-kicker">01 / CAPABILITIES</span>
+          <h2 id="skills-heading">核心工程能力</h2>
+        </div>
+        <div className="skill-cards-grid">
+          <article className="skill-card">
+            <div className="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="6" y="6" width="12" height="12" rx="2" />
+                <path d="M9 1v5M15 1v5M9 18v5M15 18v5M1 9h5M1 15h5M18 9h5M18 15h5" />
+              </svg>
+            </div>
+            <h3>嵌入式底层与固件</h3>
+            <p>C / C++、STM32F1/F4（寄存器 &amp; HAL 双轨）、FreeRTOS 任务调度与低功耗；独立实现 Bootloader IAP（VTOR/MSP 跳转）与 UART/CAN/LoRa 三通道 OTA。</p>
+          </article>
+          <article className="skill-card">
+            <div className="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+              </svg>
+            </div>
+            <h3>整车电控与机器人软件</h3>
+            <p>CAN 总线多电机闭环、BMI088 / EKF 姿态解算、串级 PID 与 Yaw 前馈；ROS / ROS2、Point-LIO / small_gicp、Nav2、Gazebo 仿真与 MO-ASSEMBOTS-X 实车调度。</p>
+          </article>
+          <article className="skill-card">
+            <div className="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="4 17 10 11 4 5" />
+                <line x1="12" y1="19" x2="20" y2="19" />
+              </svg>
+            </div>
+            <h3>构建、调试与验证体系</h3>
+            <p>Linux、Git、CMake / Ninja 对象库优化、PlatformIO、ARM GCC、Docker；DAP-Link、OpenOCD / GDB 排查、VOFA+ 波形调参与主机离线回归测试。</p>
+          </article>
+        </div>
       </section>
 
-      <section className="section-wrap section-block work-section" id="projects">
-        <div className="section-heading section-heading--work">
+      <section className="home-section" aria-labelledby="projects-heading">
+        <div className="home-section-head home-section-head--split">
           <div>
-            <div className="section-index"><span>01</span><i /> SELECTED ENGINEERING WORK</div>
-            <h2>不止是功能，<br /><em>还有验证过程。</em></h2>
+            <span className="home-section-kicker">02 / SELECTED WORK</span>
+            <h2 id="projects-heading">代表工程项目</h2>
           </div>
-          <p className="section-heading-note">从仿真导航到 MCU 固件，按项目展示代码入口、测试记录和实际边界。点击主案例可查看完整数据与实现说明。</p>
+          <div className="section-head-links">
+            <Link to="/projects">全部项目档案 →</Link>
+            <Link to="/evidence">测试与仿真记录 →</Link>
+          </div>
         </div>
-
-        <article className="featured-case">
-          <div className="featured-case-topline">
-            <span><b>01</b> / FEATURED CASE</span>
-            <span>ROBOTICS · ROS NOETIC · GAZEBO</span>
-          </div>
-          <div className="featured-case-main">
-            <div className="featured-case-copy">
-              <span className="featured-label">AUTONOMOUS PATROL / SIMULATION</span>
-              <h3>{leadProject.title}</h3>
-              <p className="featured-subtitle">{leadProject.subtitle}</p>
-              <p className="featured-summary">十点巡检任务串联导航、人员检测、车牌 OCR 与任务审计。结果按 20 轮冻结源码仿真统计，成功与未达标项都保留。</p>
-              <ul className="featured-points">
-                <li><i>01</i><span>HOME—POINT_1…POINT_10—HOME 任务流程与到点处理</span></li>
-                <li><i>02</i><span>GMapping、AMCL、Navfn 与自定义路径跟随器组合</span></li>
-                <li><i>03</i><span>人员检测、多帧车牌 OCR、速度门控与运行审计</span></li>
-              </ul>
-              <div className="tag-row featured-tags">
-                {leadProject.technologies.slice(0, 6).map((tag) => <span className="tag" key={tag}>{tag}</span>)}
-              </div>
-              <Link className="button button-primary featured-link" to={"/projects/" + leadProject.slug}>查看完整案例 <span aria-hidden="true">↗</span></Link>
+        <div className="home-projects-grid">
+          {selectedProjects.map(project => (
+            <div className="home-project-item" key={project.slug}>
+              <Link className="home-project-visual" to={"/projects/" + project.slug} aria-label={"查看 " + project.title}>
+                <ProjectVisual project={project} compact />
+              </Link>
+              <ProjectCard project={project} />
             </div>
-
-            <div className="featured-case-media">
-              <figure className="featured-sim-frame">
-                <div className="featured-media-label"><span>SIMULATION FRAME / POINT_02</span><span>01 — 20</span></div>
-                <img src={publicAsset("projects/sim-person-detection.png")} alt="Gazebo 社区巡检仿真画面，包含人物检测框与标签" loading="lazy" />
-                <figcaption>Gazebo 仿真证据帧 · 人员检测</figcaption>
-              </figure>
-              <figure className="featured-chart-frame">
-                <div className="featured-media-label"><span>MISSION TIME AUDIT</span><span>20 TRIALS</span></div>
-                <img src={publicAsset("projects/mission-times.png")} alt="机器人仿真项目 20 轮任务时间统计图" loading="lazy" />
-              </figure>
-            </div>
-          </div>
-          <div className="featured-metrics">
-            {leadProject.facts.map((fact, index) => (
-              <div className={index === 3 ? "featured-metric featured-metric--limit" : "featured-metric"} key={fact.label}>
-                <strong>{fact.value}</strong><span>{fact.label}</span>
-              </div>
-            ))}
-          </div>
-          <p className="featured-boundary">测试范围：Gazebo 仿真；车身实际回位双阈值 0/20 通过。仿真结论不等同于真实机器人部署。</p>
-        </article>
-
-        <div className="secondary-work-heading">
-          <span>MORE PROJECTS</span>
-          <span>ROBOTICS / EMBEDDED / FIRMWARE</span>
-        </div>
-        <div className="project-grid project-grid--secondary">
-          {selectedProjects.map((project) => <ProjectCard key={project.slug} project={project} />)}
-        </div>
-        <div className="section-end-link">
-          <span>05 个项目 · 每项均有代码或提交记录入口</span>
-          <Link className="text-link" to="/projects">浏览全部项目 <span aria-hidden="true">↗</span></Link>
+          ))}
         </div>
       </section>
 
-      <section className="skills-section section-block skills-section--cards">
-        <div className="section-wrap">
-          <div className="section-heading section-heading--compact">
-            <div>
-              <div className="section-index"><span>02</span><i /> ENGINEERING TOOLBOX</div>
-              <h2>从底层接口，<br /><em>一路连到系统。</em></h2>
+      <section className="home-section" aria-labelledby="architecture-heading">
+        <div className="home-section-head">
+          <span className="home-section-kicker">03 / INTERACTIVE PIPELINE</span>
+          <h2 id="architecture-heading">整车实时控制链路</h2>
+        </div>
+        <div className="home-explorer-wrap">
+          <ControlExplorer />
+        </div>
+      </section>
+
+      <section className="home-section" aria-labelledby="opensource-heading">
+        <div className="home-section-head">
+          <span className="home-section-kicker">04 / UPSTREAM OPEN SOURCE</span>
+          <h2 id="opensource-heading">开源贡献与公开代码</h2>
+        </div>
+        <div className="opensource-spotlight">
+          <div className="opensource-spotlight-main">
+            <div className="opensource-card-top">
+              <span className="opensource-badge">MERGED · UPSTREAM MAIN</span>
+              <a href={gazeboContribution.url} target="_blank" rel="noreferrer">gazebosim/gz-sim PR #4162 ↗</a>
             </div>
-            <p className="section-heading-note">技能词条对应公开项目中的代码和工程入口，按可展示的实践范围归类。</p>
+            <h3><Link to={"/projects/" + gazeboContribution.slug}>Gazebo Sim CMake 构建系统优化</Link></h3>
+            <p>扩展 <code>gz_add_system</code>，在测试构建中引入 PIC OBJECT library 复用插件与单测编译产物，按维护者评审补齐 <code>PRIVATE_COMPILE_OPTIONS</code> 属性透传，消除 8 个核心系统的重复编译。</p>
+            <p className="opensource-sub">
+              公开工程仓库：<a href="https://github.com/czself/stm_regis_hal" target="_blank" rel="noreferrer">stm_regis_hal (68讲/OTA)</a> · <a href="https://github.com/czself/smart-community" target="_blank" rel="noreferrer">smart-community (仿真+实车)</a> · <a href="https://github.com/czself/gimbal" target="_blank" rel="noreferrer">gimbal (双轴云台)</a>
+            </p>
           </div>
-          <div className="skill-grid">
-            {skillGroups.map((group) => (
-              <article className="skill-card" key={group.number}>
-                <div className="skill-card-top"><span>{group.number} / 04</span><span aria-hidden="true">↗</span></div>
-                <div className="skill-card-glyph" aria-hidden="true">{group.title === "Embedded" ? "μC" : group.title === "Robotics" ? "Rˣ" : group.title === "Perception" ? "CV" : "{ }"}</div>
-                <h3>{group.title}</h3>
-                <p>{group.description}</p>
-                <div className="skill-tags">{group.items.map((item) => <span key={item}>{item}</span>)}</div>
-              </article>
-            ))}
-          </div>
-          <div className="system-chain" aria-label="机器人软件开发链路">
-            <span>SENSOR</span><i>→</i><span>MCU</span><i>→</i><span>CONTROL</span><i>→</i><span>ROS</span><i>→</i><span>VALIDATION</span>
+          <div className="opensource-spotlight-stats">
+            <div><strong>8</strong><span>迁移复用系统</span></div>
+            <div><strong>2 → 1</strong><span>源码编译次数</span></div>
+            <div><strong>-5%~7%</strong><span>维护者实测耗时</span></div>
+            <div><strong>38 / 43</strong><span>单测 / 集成通过</span></div>
           </div>
         </div>
       </section>
 
-      <section className="section-wrap section-block about-strip about-strip--editorial">
-        <div className="section-index"><span>03</span><i /> ABOUT / DIRECTION</div>
-        <div className="about-strip-body">
-          <div>
-            <span className="eyebrow">SOFTWARE ENGINEERING · CLASS OF 2029</span>
-            <h2>愿意从问题<br /><em>一路追到现场。</em></h2>
+      <section className="home-section" aria-labelledby="awards-heading">
+        <div className="home-section-head">
+          <span className="home-section-kicker">05 / HONORS &amp; CAMPUS</span>
+          <h2 id="awards-heading">荣誉、资质与校园实践</h2>
+        </div>
+        <ul className="personal-awards">
+          <li className="award-card">
+            <span className="award-badge">NATIONAL TOP 16</span>
+            <strong>RoboMaster 1v1 全国16强</strong>
+            <span>步兵对抗赛 · 独立整车电控</span>
+          </li>
+          <li className="award-card">
+            <span className="award-badge">NATIONAL TOP 32</span>
+            <strong>RoboMaster 3v3 全国32强</strong>
+            <span>团队对抗赛 · 整车电控联调</span>
+          </li>
+          <li className="award-card">
+            <span className="award-badge">PROVINCIAL 1ST</span>
+            <strong>智慧社区巡检 省赛一等奖</strong>
+            <span>ROS / Gazebo 导航与视觉联调</span>
+          </li>
+          {certifications.map(cert => (
+            <li className="award-card award-card--cert" key={cert.title}>
+              <span className="award-badge award-badge--cert">CERTIFICATE</span>
+              <strong>{cert.title}</strong>
+              <span>{cert.detail}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div className="campus-card">
+          <div className="campus-card-copy">
+            <p><strong>{campusExperience.role}</strong> · {campusExperience.foundingLabel}创立机器人社团，{campusExperience.focus}</p>
+            <p>受学校选派，与教师共同参加云深处科技「具身智能机器人开发与应用师资研修班」，完成 32 学时课程并考核合格。</p>
           </div>
-          <div className="about-strip-copy">
-            <p>我在整理仓库时，也会把构建方式、运行依赖和测试边界一并记录。希望项目不只“能展示”，也能让面试官顺着代码看清楚我做了什么、怎么验证、还差什么。</p>
-            <div className="about-actions">
-              <Link className="text-link" to="/resume">查看教育与项目经历 <span aria-hidden="true">↗</span></Link>
-              <a className="text-link" href={profile.gitee} target="_blank" rel="noreferrer">Gitee 仓库 <span aria-hidden="true">↗</span></a>
-            </div>
+          <div className="campus-card-action">
+            <TrainingCertificate compact />
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-08",
+  "scope": "用户确认软件架构，并只读核对 Gazebo 仿真进程及当前运行配置。",
+  "localization": [
+    "MID360 点云与 IMU 接口",
+    "Point-LIO 里程计",
+    "small_gicp 与先验点云地图配准"
+  ],
+  "planning_and_control": [
+    "Nav2",
+    "ThetaStar 全局规划",
+    "PB OmniPID 全向路径跟踪",
+    "CollisionMonitor 速度保护"
+  ],
+  "runtime_configuration": {
+    "use_sim_time": true,
+    "planner_plugin": "pb_precision_plugins/ExactGoalThetaStar",
+    "controller_plugin": "pb_omni_pid_pursuit_controller::OmniPidPursuitController"
+  },
+  "protection_actions": [
+    "stop",
+    "slowdown",
+    "approach"
+  ],
+  "status": "研发与仿真联调中；本记录不包含实车验收、定位精度或导航成功率指标。",
+  "ownership": "基于开源视觉与导航工程进行接口适配、软件集成与联调。"
+}

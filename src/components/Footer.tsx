@@ -2,33 +2,24 @@ import { Link } from "react-router";
 import { profile } from "../data/profile";
 
 export function Footer() {
-  return (
-    <footer className="site-footer">
-      <div className="footer-top">
-        <div>
-          <span className="eyebrow">LET'S BUILD SOMETHING REAL</span>
-          <h2>期待和机器人<br />一起工作。</h2>
-        </div>
-        <a className="footer-contact" href={"tel:" + profile.phone}>
-          <span>联系施震</span><strong>{profile.phone}</strong><i aria-hidden="true">↗</i>
-        </a>
+  return <footer className="site-footer personal-footer">
+    <div className="footer-grid">
+      <div>
+        <strong className="footer-brand">施震 · Shi Zhen</strong>
+        <p className="footer-tagline">嵌入式软件 · 机器人电控 · ROS2 / 导航系统</p>
       </div>
-      <div className="footer-bottom">
-        <span>© {new Date().getFullYear()} {profile.name} · {profile.education}</span>
-        <div className="footer-links">
-          <a href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a>
-          <a href={profile.gitee} target="_blank" rel="noreferrer">Gitee ↗</a>
-          <Link to="/resume">简历 ↗</Link>
-        </div>
-          <button
-            className="back-top"
-            type="button"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            aria-label="返回页面顶部"
-          >
-            BACK TO TOP ↑
-          </button>
+      <div className="personal-footer-links">
+        <Link to="/projects">全部项目</Link>
+        <Link to="/evidence">测试记录</Link>
+        <Link to="/resume">一页简历</Link>
+        <Link to="/resume/full">完整简历</Link>
+        <a href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a>
+        <a href={profile.gitee} target="_blank" rel="noreferrer">Gitee ↗</a>
       </div>
-    </footer>
-  );
+    </div>
+    <div className="footer-meta">
+      <p>{profile.emails.map(email => <a key={email} href={"mailto:" + email}>{email}</a>)}<a href={"tel:" + profile.phone}>{profile.phone}</a></p>
+      <small>豫章师范学院 · 软件工程（2029届）· 城市不限</small>
+    </div>
+  </footer>;
 }

@@ -1,0 +1,40 @@
+{
+  "checked_at": "2026-11-06",
+  "repository": "gazebosim/gz-sim",
+  "pr_number": 4162,
+  "title": "Reuse compiled system sources in unit tests",
+  "url": "https://github.com/gazebosim/gz-sim/pull/4162",
+  "author": "czself",
+  "merged": true,
+  "merged_at_utc": "2026-11-05T23:04:14Z",
+  "merged_date_shanghai": "2026-11-06",
+  "merged_into": "main",
+  "merge_commit_sha": "6d008f031f6f18475bc9d32ce74694d175ad85d6",
+  "implementation": {
+    "affected_systems": 8,
+    "source_compilations_per_affected_implementation": {
+      "before": 2,
+      "after": 1
+    },
+    "mechanism": "PIC CMake OBJECT library reused between plugins and unit tests",
+    "review_revision": "Forward PRIVATE_COMPILE_OPTIONS to the target that compiles the system sources"
+  },
+  "validation_reported_in_pr": {
+    "unit_test_cases": 38,
+    "integration_test_cases": 43,
+    "checks": [
+      "BUILD_TESTING=OFF",
+      "static library build",
+      "build-tree and staged plugin loading",
+      "CMake installed exports"
+    ],
+    "rerun_during_resume_edit": false
+  },
+  "maintainer_feedback": {
+    "measurement": "wall/CPU build time reduced 5%-7% on reviewer machine",
+    "scope": "reviewer environment; not a universal speedup guarantee",
+    "review_urls": [
+      "https://github.com/gazebosim/gz-sim/pull/4162#pullrequestreview-5763803785"
+    ]
+  }
+}

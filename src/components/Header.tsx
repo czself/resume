@@ -1,16 +1,31 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 import { profile } from "../data/profile";
 
 const navItems = [
   { label: "首页", to: "/" },
   { label: "项目", to: "/projects" },
+  { label: "验证", to: "/evidence" },
   { label: "简历", to: "/resume" },
 ];
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
+
+  useEffect(() => { setMenuOpen(false); }, [location.pathname]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const dismiss = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        document.querySelector<HTMLButtonElement>(".menu-toggle")?.focus();
+      }
+    };
+    document.addEventListener("keydown", dismiss);
+    return () => document.removeEventListener("keydown", dismiss);
+  }, [menuOpen]);
 
   function closeMenu() {
     setMenuOpen(false);
@@ -20,8 +35,8 @@ export function Header() {
     <header className="site-header">
       <div className="header-inner">
         <Link className="wordmark" to="/" onClick={closeMenu} aria-label="施震作品集首页">
-          <span className="wordmark-mark">SZ</span>
-          <span className="wordmark-copy"><strong>施震</strong><small>ENGINEERING PORTFOLIO</small></span>
+          <span className="wordmark-badge" aria-hidden="true">SZ</span>
+          <span className="wordmark-copy"><strong>施震</strong><small>ROBOTICS & EMBEDDED</small></span>
         </Link>
         <button
           type="button"
@@ -46,7 +61,7 @@ export function Header() {
             </NavLink>
           ))}
           <a className="nav-link nav-link--external" href={profile.github} target="_blank" rel="noreferrer">
-            GitHub <span aria-hidden="true">↗</span>
+            GitHub
           </a>
         </nav>
       </div>
