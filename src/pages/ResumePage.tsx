@@ -4,7 +4,7 @@ import { ResumeOpenSource } from "../components/ResumeOpenSource";
 import { profile } from "../data/profile";
 import { projects } from "../data/projects";
 import { publicAsset, resumeDocumentVersion } from "../data/assets";
-import { campusExperience, competitionHonors, roboticsTraining } from "../data/achievements";
+import { campusExperience, certifications, competitionHonors, roboticsTraining } from "../data/achievements";
 import { resumeDetails, resumeProjectOrder, resumeProjectPeriods, resumeSkills, resumeSummary } from "../data/resume";
 
 const resumeProjects = resumeProjectOrder.map((slug) => projects.find((project) => project.slug === slug)!);
@@ -64,10 +64,13 @@ export function ResumePage() {
         </section>
         <ResumeOpenSource compact />
         <section className="resume-section">
-          <h2>竞赛荣誉</h2>
+          <h2>竞赛荣誉与资质</h2>
           <div className="resume-awards">
             {competitionHonors.map((honor) => (
               <div className="resume-award" key={honor.event}><strong>{honor.result}</strong><span>{honor.event}{honor.status && `（${honor.status}）`}</span></div>
+            ))}
+            {certifications.map((cert) => (
+              <div className="resume-award" key={cert.title}><strong>{cert.detail}</strong><span>{cert.title}</span></div>
             ))}
           </div>
         </section>

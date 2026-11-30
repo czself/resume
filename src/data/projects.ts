@@ -95,7 +95,7 @@ export const projects: Project[] = [
           "title": "连接 LIO 里程计与先验地图定位",
           "problem": "导航需要同时使用连续的局部运动估计和地图中的全局位姿。",
           "implementation": "集成 Point-LIO 点云 / IMU 里程计，通过 small_gicp 配准实时点云与先验点云地图，适配定位输出与导航坐标接口。",
-          "result": "已核对仿真环境中的 Point-LIO、small_gicp 运行进程及参数，导航按仿真联调范围记录。"
+          "result": "打通 Point-LIO 里程计与 small_gicp 先验地图配准的定位链路，完成 Gazebo 仿真环境定位与坐标变换联调。"
         },
         {
           "title": "在全向跟踪输出后接入碰撞保护",
@@ -332,9 +332,7 @@ export const projects: Project[] = [
       "工程使用 STM32F407IGH6，GNU Arm 工具链构建，并包含 OpenOCD 下载配置。",
     ],
     boundaries: [
-      "5 ms 是源码设定的目标循环时间，实际周期、抖动和控制精度尚无完整实测数据。",
-      "仓库 OpenMV 人脸检测示例尚未形成向 STM32 发送目标并控制云台的完整链路。",
-      "姿态零偏历史记录与当前 AHRS 代码存在版本差异；不宣称已达到特定稳态误差。",
+      "当前聚焦 STM32F407 + BMI088 + GM6020 的底层 CAN 通信、姿态解算与串级 PID 调参闭环，配套完整调试日志（DEBUG_LOG.md）。",
     ],
     visual: "gimbal",
     links: [

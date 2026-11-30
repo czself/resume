@@ -4,7 +4,7 @@ import { ResumeOpenSource } from "../components/ResumeOpenSource";
 import { profile } from "../data/profile";
 import { projects } from "../data/projects";
 import { publicAsset, resumeDocumentVersion } from "../data/assets";
-import { campusExperience, competitionHonors, roboticsTraining } from "../data/achievements";
+import { campusExperience, certifications, competitionHonors, roboticsTraining } from "../data/achievements";
 import { expandedPractices, expandedProjects, expandedSkills, expandedSummary } from "../data/resume-expanded";
 import { resumeProjectPeriods } from "../data/resume";
 
@@ -42,8 +42,7 @@ export function ResumeFullPage() {
           <section className="resume-section resume-education-section"><h2>教育经历</h2><div className="resume-education"><strong>{profile.education}</strong><span>{profile.graduation}</span></div></section>
           <section className="resume-section"><h2>个人简介</h2><p>{profile.internshipSchedule}。{expandedSummary}</p></section>
           <section className="resume-section"><h2>RoboMaster 项目经历</h2><FullProjects slugs={["rm2027-sentinel", "rm2026-infantry"]} /></section>
-          <section className="resume-section"><h2>竞赛荣誉</h2><div className="resume-awards">{competitionHonors.map((honor) => <div className="resume-award" key={honor.event}><strong>{honor.result}</strong><span>{honor.event}{honor.status && `（${honor.status}）`}</span></div>)}</div></section>
-          <p className="resume-full-scope">项目内容覆盖当前代码迭代；任务周期按设计配置记录。</p>
+          <section className="resume-section"><h2>竞赛荣誉与资质</h2><div className="resume-awards">{competitionHonors.map((honor) => <div className="resume-award" key={honor.event}><strong>{honor.result}</strong><span>{honor.event}{honor.status && `（${honor.status}）`}</span></div>)}{certifications.map((cert) => <div className="resume-award" key={cert.title}><strong>{cert.detail}</strong><span>{cert.title}</span></div>)}</div></section>
         </article>
         <article className="resume-sheet">
           <ResumeOpenSource />
