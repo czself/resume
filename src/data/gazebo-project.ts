@@ -1,5 +1,4 @@
 import type { Project } from "./types";
-import { publicAsset } from "./assets";
 import { gazeboContribution as contribution } from "./open-source";
 
 export const gazeboProject: Project = {
@@ -75,6 +74,5 @@ export const gazeboProject: Project = {
     { label: "上游 PR #4162 · 已合并", href: contribution.url, external: true },
     { label: "维护者性能反馈", href: contribution.reviewUrl, external: true },
     { label: "10 个文件的改动详情", href: contribution.url + "/files", external: true },
-    { label: "贡献与验证摘要 JSON", href: publicAsset("evidence/gazebo-pr4162.json") },
   ],
 };

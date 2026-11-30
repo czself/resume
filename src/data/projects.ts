@@ -1,5 +1,4 @@
 import type { Project } from "./types";
-import { publicAsset } from "./assets";
 import { gazeboProject } from "./gazebo-project";
 
 export const projects: Project[] = [
@@ -127,17 +126,19 @@ export const projects: Project[] = [
     "visual": "robot-system",
     "links": [
       {
-        "label": "GitHub 仓库",
+        "label": "GitHub 仓库（RM2027）",
         "href": "https://github.com/totrytakeoff/RM2027",
         "external": true
       },
       {
-        "label": "导航软件栈核对记录",
-        "href": publicAsset("evidence/rm-navigation-stack-20261108.json")
+        "label": "整车控制框架分支（RM2026）",
+        "href": "https://github.com/totrytakeoff/RM2026/tree/refactor/infantry-freertos",
+        "external": true
       },
       {
-        "label": "通用主机逻辑回归记录",
-        "href": publicAsset("evidence/rm-host-review-20261031.json")
+        "label": "主机逻辑测试源码",
+        "href": "https://github.com/totrytakeoff/RM2026/tree/refactor/infantry-freertos/tests/host",
+        "external": true
       }
     ]
   },
@@ -272,8 +273,9 @@ export const projects: Project[] = [
         "external": true
       },
       {
-        "label": "通用主机逻辑回归记录",
-        "href": publicAsset("evidence/rm-host-review-20261031.json")
+        "label": "主机逻辑测试源码（GitHub）",
+        "href": "https://github.com/totrytakeoff/RM2026/tree/refactor/infantry-freertos/tests/host",
+        "external": true
       }
     ]
   },
