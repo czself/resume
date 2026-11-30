@@ -2,6 +2,17 @@
 
 个人作品集与实习简历，围绕 ROS 仿真、STM32 控制、FreeRTOS 与机器人团队协作项目。首页以真实仿真截图和验收数据作为主案例，再展开项目档案、技能方向与简历；项目内容与页面组件分离，详情页链接到对应仓库和验证记录。
 
+## 技术栈与内容架构
+
+| 技术 | 对应职责 |
+| --- | --- |
+| React 19、TypeScript | [类型定义](src/data/types.ts)和[项目数据](src/data/projects.ts)描述项目、证据和展示内容，[页面组件](src/pages/)读取并渲染 |
+| React Router、Hash 路由 | [路由入口](src/App.tsx)连接首页、项目索引、项目详情和简历，支持 GitHub Pages 静态部署 |
+| Tailwind CSS 4、CSS | [公共组件](src/components/)复用导航、项目卡片及视觉素材；简历页提供打印布局 |
+| Vite、GitHub Actions | [Pages 工作流](.github/workflows/pages.yml)构建静态产物并发布 |
+
+添加项目时可从项目数据入手，再在项目列表和详情页检查项目卡片、演示资料和源码链接。
+
 ## 本地运行
 
 需要 Node.js 20.19+ 或 22.12+。
@@ -18,8 +29,6 @@
 - 项目索引：按机器人、嵌入式、开发工具筛选。
 - 项目详情：架构、代码入口、数据口径与项目边界。
 - 简历：可下载的一页 A4 PDF，也可用浏览器打印窗口另存。
-
-网站使用 React、TypeScript、Vite、Tailwind CSS 4 和 React Router hash 路由；hash 路由可直接部署为静态站点。
 
 ## GitHub Pages
 
