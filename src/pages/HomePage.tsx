@@ -126,7 +126,7 @@ export function HomePage() {
           <div className="metric-item">
             <span className="metric-eyebrow">SIM &amp; REAL CAR</span>
             <strong>19 + 57 项单测</strong>
-            <p>智慧社区省赛一等奖 &amp; 国赛实车代码</p>
+            <p>AIC 智慧社区省一 · 国二 &amp; 国赛实车代码</p>
           </div>
         </div>
       </section>
@@ -247,8 +247,13 @@ export function HomePage() {
           </li>
           <li className="award-card">
             <span className="award-badge">PROVINCIAL 1ST</span>
-            <strong>智慧社区巡检 省赛一等奖</strong>
+            <strong>AIC 智慧社区巡检赛 省赛一等奖</strong>
             <span>ROS / Gazebo 导航与视觉联调</span>
+          </li>
+          <li className="award-card">
+            <span className="award-badge">NATIONAL 2ND</span>
+            <strong>AIC 智慧社区总决赛 全国二等奖</strong>
+            <span>实车任务调度与视觉/红外识别</span>
           </li>
           {certifications.map(cert => (
             <li className="award-card award-card--cert" key={cert.title}>

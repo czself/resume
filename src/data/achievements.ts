@@ -3,7 +3,8 @@ import { publicAsset } from "./assets";
 export const competitionHonors = [
   { event: "RoboMaster 1v1", result: "全国16强", status: "" },
   { event: "RoboMaster 3v3", result: "全国32强", status: "" },
-  { event: "智慧社区巡检赛", result: "省赛一等奖", status: "" },
+  { event: "2026 AIC 智慧社区巡检赛", result: "省赛一等奖", status: "" },
+  { event: "2026 AIC 智慧社区总决赛", result: "全国二等奖", status: "" },
 ] as const;
 
 export const certifications = [
