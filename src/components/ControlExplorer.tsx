@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router";
 
 const controlPaths = [
@@ -48,8 +48,9 @@ const controlPaths = [
   },
 ] as const;
 
-export function ControlExplorer() {
-  const [selected, setSelected] = useState(0);
+export function ControlExplorer({ defaultTab = 0 }: { defaultTab?: number }) {
+  const [selected, setSelected] = useState(defaultTab);
+  useEffect(() => { setSelected(defaultTab); }, [defaultTab]);
   const path = controlPaths[selected];
 
   return (

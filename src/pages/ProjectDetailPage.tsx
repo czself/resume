@@ -25,7 +25,9 @@ export function ProjectDetailPage() {
       <summary><span>技术实现与测试记录</span><span className="technical-toggle-label" aria-hidden="true" /></summary>
       <div className="project-technical-content">
         <div className="detail-visual"><ProjectVisual project={project} /></div>
-        {(project.slug === "rm2027-sentinel" || project.slug === "rm2026-infantry") && <ControlExplorer />}
+        {(project.slug === "rm2027-sentinel" || project.slug === "rm2026-infantry") && (
+          <ControlExplorer defaultTab={project.slug === "rm2027-sentinel" ? 3 : 0} />
+        )}
         {project.evidenceImages && <div className="evidence-gallery">{project.evidenceImages.map(image => <figure key={image.src}><img src={image.src} alt={image.alt} loading="lazy" /><figcaption>{image.caption}</figcaption></figure>)}</div>}
         {project.facts.length > 0 && <section className="detail-facts" aria-label="技术参数与记录">{project.facts.map(fact => <div className="detail-fact" key={fact.label}><strong>{fact.value}</strong><span>{fact.label}</span></div>)}</section>}
         {project.caseStudy ? <ProjectCaseStudy study={project.caseStudy} boundaries={project.boundaries} /> : <div className="detail-body-grid"><section><h2>{project.implementationHeading ?? "关键实现与个人工作"}</h2><ul className="detail-list">{project.highlights.map(item => <li key={item}>{item}</li>)}</ul></section><section className="boundary-section"><h2>当前进展与测试说明</h2><ul className="detail-list">{project.boundaries.map(item => <li key={item}>{item}</li>)}</ul></section></div>}

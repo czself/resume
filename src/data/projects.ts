@@ -301,9 +301,51 @@ export const projects: Project[] = [
       "可观测性与测试体系：设计原图与位姿异步留存及重放索引（raw_frames），支持练习模式离线重放调试；仓库离线验证通过 19 项省赛仿真相关测试与 57 项国赛实车源码测试。",
     ],
     boundaries: [
-      "省赛获一等奖、国赛获全国二等奖；国赛部分展示实车任务调度、视觉/红外识别逻辑及 57 项离线源码测试（原始实车模型权重与现场标定环境除外）。",
+      "省赛获一等奖，国赛部分展示实车任务调度、视觉/红外识别逻辑及 57 项离线源码测试（原始实车模型权重与现场标定环境除外）。",
     ],
-    visual: "robot-system",
+    caseStudy: {
+      role: "省赛一等奖 · 仿真导航与国赛实车任务/视觉系统",
+      background: "围绕智慧社区巡检赛题，分别在 Gazebo Classic 仿真环境与 MO-ASSEMBOTS-X 实体机器人上完成全流程巡检、避障、多模态识别与裁判上报，并构建完善的离线重放与单元测试体系。",
+      architecture: {
+        title: "从省赛仿真导航，到国赛实车视觉与重放闭环",
+        flowLabel: "系统链路",
+        summary: "省赛阶段以 ROS Noetic 导航栈驱动十点自主巡检与跨环境 OCR；国赛实车阶段将任务时序预算、可见光/红外识别与原图异步留存解耦，保证比赛现场可复盘、可回归。",
+        flow: [
+          { label: "SLAM & LOC", title: "建图与定位", description: "省赛采用 GMapping 建图、AMCL 与轮式里程计定位；国赛对接车载移动与位姿接口。" },
+          { label: "NAVIGATION", title: "规划与速度门控", description: "Navfn 全局规划配合 C++ ForwardPathFollower，接入白线禁行与红绿灯授权门控。" },
+          { label: "PERCEPTION", title: "多模态视觉识别", description: "省赛联调 YOLO/PaddleOCR；国赛实现亮灯饱和中心、停车区双视角去重与红外热点检测。" },
+          { label: "DISPATCH", title: "站点调度与上报", description: "按站点配置管理到点、取图、用时预算、异常重试与裁判系统结构化上报。" },
+          { label: "REPLAY", title: "留存与离线单测", description: "原图与位姿异步留存支持离线重放；通过 19 项仿真测试与 57 项国赛实车源码测试。" },
+        ],
+      },
+      decisions: [
+        {
+          title: "隔离 Python 3.8 ROS 容器与 Python 3.12 OCR 环境",
+          problem: "ROS Noetic 容器依赖 Python 3.8，而高清 PaddleOCR 3.7 需要 Python 3.12 环境，直接混装存在依赖冲突。",
+          implementation: "将车牌识别拆分为独立主机侧 OCR 工作进程，通过结构化接口与 ROS 视觉节点解耦通信，结合 ROI 裁剪与多帧核对输出最终车牌结果。",
+          result: "消除跨版本环境冲突，保持 ROS 仿真容器轻量稳定，并支持独立复测 20 轮 OCR 识别案例。",
+        },
+        {
+          title: "国赛实车双视角去重与红外逐层热点检测",
+          problem: "实车停车区单视角存在遮挡与重复计数，红外画面受环境背景温度干扰，亮灯判定易受反光影响。",
+          implementation: "针对停车区按双视角方位角关联去重（bikes.py）；针对热异常实现红外图像逐层热点检测（thermal.py）；亮灯采用饱和中心判据（light_white.py）。",
+          result: "三类核心视觉判据均与任务调度解耦并沉淀为可离线回归算法，覆盖 57 项实车源码测试。",
+        },
+        {
+          title: "原图与位姿异步留存，建立离线重放调试机制",
+          problem: "实车练习机时宝贵，现场调参难以反复复现特定站点与光照条件下的误检或漏检。",
+          implementation: "设计 raw_frames 异步落盘与重放索引机制，在练习模式按拍摄顺序记录源帧与位姿，使比赛与练习共用同一套识别逻辑。",
+          result: "大幅降低现场试错成本，所有视觉改动均可先在离线样本集上通过回归验证再上车。",
+        },
+      ],
+      results: [
+        { label: "省赛成绩", title: "省赛一等奖（智算三行队）", description: "完成 HOME → P1–P10 → HOME 全路线自主巡检、交规避障与视觉联调。" },
+        { label: "离线测试覆盖", title: "19 项仿真 + 57 项实车单测", description: "覆盖路线执行、速度门控、多视角去重、红外热点检测与原图重放索引。" },
+        { label: "工程交付", title: "仿真与实车双架构沉淀", description: "公开 sim/ 与 car/ 源码目录及核心代码索引，支持一键复现与离线回归。" },
+      ],
+      collaboration: "围绕智慧社区省赛仿真与国赛实车开展系统搭建、导航控制插件调优、任务调度、跨环境视觉接口及离线测试开发；YOLO 与 OCR 基础权重沿用团队训练与开源模型。",
+    },
+    visual: "community",
     links: [
       { label: "GitHub 仓库（smart-community）", href: "https://github.com/czself/smart-community", external: true },
       { label: "国赛实车源码（car/）", href: "https://github.com/czself/smart-community/tree/main/car", external: true },
@@ -373,6 +415,48 @@ export const projects: Project[] = [
     boundaries: [
       "课程全部技术栈均已完成实验验证，并作为机器人社团内部硬件/嵌入式培训教材持续迭代。",
     ],
+    caseStudy: {
+      role: "独立作者与主讲人 · 机器人社团嵌入式培训体系",
+      background: "针对高校机器人社团新人只会调用 HAL 黑盒、难以排查总线与实时系统故障的痛点，独立编写并上板验证 00–67 共 68 讲 STM32F103 双轨课程，从裸机寄存器一路贯通到 FreeRTOS、Bootloader IAP 与三通道 OTA。",
+      architecture: {
+        title: "从寄存器原理，到 RTOS 与多通道 OTA 的进阶路径",
+        flowLabel: "课程架构",
+        summary: "每讲均配套独立可编译的 reg/ 与 hal/ 双轨 PlatformIO 工程及中文讲义，通过底层寄存器操作与标准库工程写法对照，消除 MCU 开发黑盒。",
+        flow: [
+          { label: "00—19", title: "内核与基础外设", description: "时钟树、存储器映射、GPIO/BSRR、外部中断、定时器与 PWM 双轨实操。" },
+          { label: "20—43", title: "通信总线与 DMA", description: "UART、SPI、I²C、CAN、ADC+DMA 与 FSMC，覆盖 SWD/OpenOCD/GDB 调试链。" },
+          { label: "44—60", title: "FreeRTOS 实时内核", description: "任务调度、队列、优先级继承互斥量、事件组、任务通知、heap 管理与 Tickless 低功耗。" },
+          { label: "63—64", title: "Bootloader 与串口 OTA", description: "Flash 分区规划、VTOR 向量表重映射、MSP 指针跳转与 CRC16/CRC32 上位机升级。" },
+          { label: "65—67", title: "多通道统一 OTA", description: "整合 CAN 高级通信与 LoRa SX1278，实现 UART/CAN/LoRa 三通道分片重组固件升级。" },
+        ],
+      },
+      decisions: [
+        {
+          title: "寄存器与 HAL 双轨对照，消除外设配置黑盒",
+          problem: "初学者仅依赖 CubeMX/HAL 生成代码，遇到时钟错配、标志位未清零或 DMA 卡死时无从下手。",
+          implementation: "每讲同步提供寄存器级裸机实现（reg/）与 HAL 工程实现（hal/），并在讲义中逐位解析 RCC、GPIO、DMA、NVIC 等核心寄存器与自测思考题。",
+          result: "帮助社团成员在理解硬件本质的同时掌握工程标准写法，显著降低后续 RM 电控开发上手门槛。",
+        },
+        {
+          title: "FreeRTOS 深度结合 DMA 与低功耗实战",
+          problem: "单讲 API 难以支撑真实机器人项目中的高速采样与并发同步需求。",
+          implementation: "在完成队列、互斥量优先级继承、事件组与任务通知专题后，将 FreeRTOS 与 UART、ADC+DMA 中断通知以及 Tickless 空闲低功耗结合形成完整综合工程。",
+          result: "覆盖嵌入式实习面试高频 RTOS 考点，所有实验工程均支持 PlatformIO 一键编译烧录。",
+        },
+        {
+          title: "设计三通道统一分片 OTA 升级链路",
+          problem: "现场机器人或无线节点不方便拆机接 ST-Link，单一串口升级难以适应 CAN 车内总线与 LoRa 远距场景。",
+          implementation: "在 63 讲 Bootloader（Flash 分区、VTOR 重映射、MSP 校验与安全跳转）基础上，抽象统一帧格式与 CRC16/CRC32 校验，向上适配 UART、CAN 与 LoRa 三通道分片重组与 Python 上位机。",
+          result: "形成贴近量产嵌入式设备的固件升级闭环，成为课程体系的核心进阶亮点。",
+        },
+      ],
+      results: [
+        { label: "体系规模", title: "68 讲双轨工程与中文讲义", description: "编号 00–67 完整覆盖外设、FreeRTOS、Bootloader 与多通道 OTA。" },
+        { label: "社团落地", title: "服务 60+ 名社团成员培训", description: "作为机器人社团内部硬件与嵌入式核心教材，配套讲座与日常实践。" },
+        { label: "工程沉淀", title: "全部技术栈实验验证", description: "开源托管于 GitHub（czself/stm_regis_hal），支持 PlatformIO 直接复现。" },
+      ],
+      collaboration: "由本人独立规划大纲、编写双轨代码、完成实验验证并撰写配套中文文档；部分参考资料来源按仓库标注保留。",
+    },
     visual: "firmware",
     links: [
       {

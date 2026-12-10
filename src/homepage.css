@@ -482,6 +482,54 @@
   }
   .project-entry-cta:hover { color: #e0f2fe; transform: translateX(2px); }
 
+  /* Dedicated Community Schematic Visual */
+  .community-map {
+    position: relative;
+    height: 183px;
+    padding: 20px 18px 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .detail-visual .community-map { height: 320px; padding: 36px 28px 46px; gap: 18px; }
+  .community-col {
+    flex: 1;
+    max-width: 155px;
+    padding: 12px 10px;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 8px;
+    background: rgba(16, 22, 34, 0.9);
+    text-align: center;
+  }
+  .community-col--core {
+    border-color: rgba(56, 189, 248, 0.55);
+    background: rgba(14, 24, 42, 0.95);
+    box-shadow: 0 0 24px rgba(56, 189, 248, 0.12);
+  }
+  .community-col span { display: block; color: #7dd3fc; font: 600 8px var(--mono); letter-spacing: 0.06em; }
+  .community-col strong { display: block; margin-top: 5px; color: #f8fafc; font-size: 12.5px; font-weight: 600; }
+  .community-col small { display: block; margin-top: 4px; color: #94a3b8; font: 9px var(--mono); line-height: 1.4; }
+  .detail-visual .community-col { max-width: 195px; padding: 18px 14px; }
+  .detail-visual .community-col span { font-size: 9px; }
+  .detail-visual .community-col strong { font-size: 15px; }
+  .detail-visual .community-col small { font-size: 10.5px; }
+  .community-arrow { color: #38bdf8; font: 600 14px var(--mono); flex-shrink: 0; opacity: 0.8; }
+
+  /* Subtle top edge highlight & smooth entry */
+  .hero-stack-card::before,
+  .opensource-spotlight::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 24px;
+    right: 24px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.5), rgba(129, 140, 248, 0.4), transparent);
+    pointer-events: none;
+  }
+  .opensource-spotlight { position: relative; }
+
   /* Interactive Control Explorer */
   .home-explorer-wrap .control-explorer,
   .control-explorer {
@@ -770,9 +818,21 @@
   .project-technical .case-results p { color: #94a3b8; }
   .project-technical .case-progress { border-color: rgba(148, 163, 184, 0.14); border-radius: 10px; background: rgba(6, 8, 13, 0.55); }
   .project-technical .case-progress h3 { color: #e2e8f0; }
-  .project-technical .detail-facts { border-top-color: rgba(148, 163, 184, 0.14); }
-  .project-technical .detail-fact strong { color: #e0f2fe; }
-  .project-technical .detail-fact span { color: #94a3b8; }
+  .project-technical .detail-facts {
+    margin: 22px 0 0;
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-radius: 10px;
+    background: rgba(6, 8, 13, 0.52);
+    overflow: hidden;
+  }
+  .project-technical .detail-fact {
+    padding: 16px 18px;
+    border-right: 1px solid rgba(148, 163, 184, 0.12);
+    border-bottom: 0;
+  }
+  .project-technical .detail-fact:last-child { border-right: 0; }
+  .project-technical .detail-fact strong { color: #e0f2fe; font-size: 17px; }
+  .project-technical .detail-fact span { color: #94a3b8; font-size: 12px; }
   .project-technical .detail-list li { color: #cbd5e1; }
   .project-technical .detail-visual .project-visual--diagram,
   .project-technical .detail-visual .project-visual--image { background: #070a12; color: #eef2f8; }
@@ -858,6 +918,14 @@
   .section-wrap, .header-inner, .site-footer { width: calc(100% - 36px); }
   .header-inner { min-height: 64px; }
   .wordmark-copy small { display: none; }
+  .contact-divider { display: none; }
+  .personal-contact { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .community-map { padding: 14px 10px 30px; gap: 6px; }
+  .community-col { padding: 9px 6px; }
+  .community-col small { display: none; }
+  .project-technical .detail-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .project-technical .detail-fact { border-bottom: 1px solid rgba(148, 163, 184, 0.12); }
+  .project-technical .detail-fact:nth-child(2n) { border-right: 0; }
   .primary-navigation { top: 63px; padding: 12px 20px 20px; background: #06080d; border-color: rgba(148, 163, 184, 0.16); }
   .nav-link { border-color: rgba(148, 163, 184, 0.12); }
   .hero-editorial { padding: 36px 0 24px; }

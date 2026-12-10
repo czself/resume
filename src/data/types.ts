@@ -34,7 +34,7 @@ export type Project = {
   implementationHeading?: string;
   caseStudy?: ProjectCaseStudy;
   boundaries: string[];
-  visual: "robot-system" | "gimbal" | "firmware" | "terminal" | "knowledge" | "build-reuse";
+  visual: "robot-system" | "community" | "gimbal" | "firmware" | "terminal" | "knowledge" | "build-reuse";
   image?: { src: string; alt: string; caption: string };
   evidenceImages?: { src: string; alt: string; caption: string }[];
   links: ProjectLink[];

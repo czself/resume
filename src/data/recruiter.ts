@@ -26,10 +26,10 @@ export const recruiterProjects: Record<string, RecruiterProject> = {
     technologies: ["STM32F407", "FreeRTOS", "CAN", "PID"],
   },
   "smart-community-ros": {
-    role: "省赛仿真 & 国赛实车（MO-ASSEMBOTS-X）",
+    role: "省赛仿真 & 国赛实车",
     summary: "省赛用 ROS Noetic/Gazebo 完成建图与十点巡检；国赛在实车完成站点调度、红外热成像、双视角去重与裁判上报。",
     result: "原图位姿异步留存支持离线重放；通过 19 项仿真测试与 57 项国赛实车源码测试。",
-    technologies: ["ROS Noetic", "MO-ASSEMBOTS-X", "C++ / Python", "红外 / 视觉", "离线单测"],
+    technologies: ["ROS Noetic", "MO-ASSEMBOTS-X", "红外 / 视觉", "76 项单测"],
   },
   "gazebo-sim-build-optimization": {
     role: "PR #4162 已合并",
@@ -44,9 +44,9 @@ export const recruiterProjects: Record<string, RecruiterProject> = {
     technologies: ["STM32F407", "BMI088", "CAN", "PID"],
   },
   "stm32-freertos-labs": {
-    role: "社团培训课程 · 独立编写与实操验证",
+    role: "社团课程 · 独立编写验证",
     summary: "独立编写并验证 68 讲 STM32F103 寄存器/HAL 双轨课程用于社团培训，覆盖外设、FreeRTOS 与 Bootloader IAP。",
     result: "包含 ADC/DMA 任务化、Tickless 低功耗及 UART/CAN/LoRa 三通道 OTA 分片升级。",
-    technologies: ["STM32F103", "FreeRTOS", "Bootloader", "OTA", "CAN"],
+    technologies: ["STM32F103", "FreeRTOS", "Bootloader", "3 通道 OTA"],
   },
 };

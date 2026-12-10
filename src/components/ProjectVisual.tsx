@@ -8,8 +8,9 @@ type Props = {
 
 const visualLabels: Record<Project["visual"], string> = {
   "robot-system": "CONTROL ARCHITECTURE / ROBOMASTER",
+  community: "SIM & REAL CAR / ROS NOETIC",
   gimbal: "CONTROL LOOP / SOURCE CONFIGURATION",
-  firmware: "FIRMWARE LAB / 00—62",
+  firmware: "FIRMWARE COURSE / 00—67 · OTA",
   terminal: "TOOLING / TERMINAL INTERFACE",
   knowledge: "KNOWLEDGE TOOL / RULE DESIGN",
   "build-reuse": "UPSTREAM CONTRIBUTION / PR #4162",
@@ -46,14 +47,40 @@ export function ProjectVisual({ project, compact = false }: Props) {
         <div className="system-map">
           <span className="map-line map-line--horizontal" />
           <span className="map-line map-line--vertical" />
-          <div className="map-node map-node--chassis">CHASSIS</div>
+          <div className="map-node map-node--chassis">{project.slug === "rm2027-sentinel" ? "NAV2 / LIO" : "CHASSIS"}</div>
           <div className="map-node map-node--gimbal">GIMBAL</div>
-          <div className="map-node map-node--launcher">{project.slug === "rm2027-sentinel" ? "VISION" : "LAUNCHER"}</div>
+          <div className="map-node map-node--launcher">{project.slug === "rm2027-sentinel" ? "AUTO AIM" : "LAUNCHER"}</div>
           <div className="map-core">
             <span>{project.slug === "rm2027-sentinel" ? "SENTRY" : "INFANTRY"}</span>
-            <strong>STM32<br />FreeRTOS</strong>
+            <strong>{project.slug === "rm2027-sentinel" ? <>ROS2<br />STM32</> : <>STM32<br />FreeRTOS</>}</strong>
           </div>
-          <div className="map-caption">CAN · BMI088 · PID · UART / DMA</div>
+          <div className="map-caption">
+            {project.slug === "rm2027-sentinel"
+              ? "Point-LIO · small_gicp · Nav2 · UART / DMA"
+              : "CAN 1Mbps · BMI088 · 串级 PID · Yaw 前馈"}
+          </div>
+        </div>
+      )}
+      {project.visual === "community" && (
+        <div className="community-map">
+          <div className="community-col">
+            <span>GAZEBO SIM</span>
+            <strong>省赛仿真</strong>
+            <small>GMapping · AMCL · Navfn</small>
+          </div>
+          <div className="community-arrow" aria-hidden="true">⇄</div>
+          <div className="community-col community-col--core">
+            <span>ROS NOETIC</span>
+            <strong>巡检与视觉</strong>
+            <small>YOLO · OCR · 红外 · 去重</small>
+          </div>
+          <div className="community-arrow" aria-hidden="true">⇄</div>
+          <div className="community-col">
+            <span>MO-ASSEMBOTS-X</span>
+            <strong>国赛实车</strong>
+            <small>原图留存 · 离线重放</small>
+          </div>
+          <div className="map-caption">19 SIM TESTS · 57 REAL-CAR TESTS · PROVINCIAL 1ST</div>
         </div>
       )}
       {project.visual === "gimbal" && (
@@ -71,12 +98,12 @@ export function ProjectVisual({ project, compact = false }: Props) {
       )}
       {project.visual === "firmware" && (
         <div className="firmware-map">
-          <div className="firmware-chip"><span>STM32</span><strong>F103</strong><small>MCU / 72 MHz</small></div>
+          <div className="firmware-chip"><span>STM32</span><strong>F103</strong><small>REG + HAL</small></div>
           <div className="firmware-bus" aria-hidden="true" />
           <div className="firmware-modules">
-            <span>GPIO</span><span>TIM / PWM</span><span>UART</span><span>ADC + DMA</span><span>FreeRTOS</span><span>CAN</span>
+            <span>ADC + DMA</span><span>CAN / UART</span><span>FreeRTOS</span><span>Tickless</span><span>Bootloader</span><span>3-CH OTA</span>
           </div>
-          <div className="firmware-foot">REGISTERS <b>↔</b> HAL <i>·</i> 63 EXPERIMENT DIRECTORIES</div>
+          <div className="firmware-foot">REGISTERS <b>↔</b> HAL <i>·</i> 68 LESSONS · IAP &amp; MULTICHANNEL OTA</div>
         </div>
       )}
       {project.visual === "knowledge" && (
