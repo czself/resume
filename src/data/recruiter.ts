@@ -14,10 +14,10 @@ export type RecruiterProject = {
 
 export const recruiterProjects: Record<string, RecruiterProject> = {
   "rm2027-sentinel": {
-    role: "自瞄与导航集成中",
-    summary: "接入海康相机与开源自瞄工程，联调目标到云台控制；集成激光定位与全向导航。",
-    result: "Point-LIO / small_gicp、Nav2 + ThetaStar / PB OmniPID；导航仿真联调中。",
-    technologies: ["ROS2", "Point-LIO / small_gicp", "Nav2", "STM32F407"],
+    role: "实车 3D 定位与边转边导航 · 全栈",
+    summary: "15.9 kg 倒装 Mid-360 实机部署 Point-LIO + small_gicp（回环 Z 抖动 3.1 cm、全局首锁 5–6 cm）与 C-Board 固件。",
+    result: "自研 spin_cmd_mixer（3.4 rad/s + 0.08 s 相位超前解耦；到点 5.5 rad/s 驻守）与四层防撞阻尼。",
+    technologies: ["ROS 2 Humble", "Mid-360 / LIO", "small_gicp", "Spin-Nav"],
   },
   "rm2026-infantry": {
     role: "整车电控独立开发",
@@ -26,10 +26,10 @@ export const recruiterProjects: Record<string, RecruiterProject> = {
     technologies: ["STM32F407", "FreeRTOS", "CAN", "PID"],
   },
   "smart-community-ros": {
-    role: "省赛仿真 & 国赛实车",
-    summary: "省赛用 ROS Noetic/Gazebo 完成建图与十点巡检；国赛在实车完成站点调度、红外热成像、双视角去重与裁判上报。",
+    role: "全国二等奖 · 仿真 & 实车",
+    summary: "省赛一等奖用 ROS Noetic/Gazebo 完成十点巡检；国赛二等奖在 MO-ASSEMBOTS-X 实车完成站点调度、红外与双视角去重。",
     result: "原图位姿异步留存支持离线重放；通过 19 项仿真测试与 57 项国赛实车源码测试。",
-    technologies: ["ROS Noetic", "MO-ASSEMBOTS-X", "红外 / 视觉", "76 项单测"],
+    technologies: ["ROS Noetic", "MO-ASSEMBOTS-X", "红外 / 视觉", "全国二等奖"],
   },
   "gazebo-sim-build-optimization": {
     role: "PR #4162 已合并",

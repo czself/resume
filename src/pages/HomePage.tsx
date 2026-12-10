@@ -42,7 +42,7 @@ export function HomePage() {
             </h1>
             <p className="hero-slogan">从 STM32 底层固件，到整车实时控制与自主导航。</p>
             <p className="hero-lead">
-              豫章师范学院软件工程本科（2029届）。独立完成 <strong>9 路电机步兵整车电控</strong> 与实机联调，编写并验证 <strong>68 讲 STM32 双轨与 OTA 课程</strong>，现推进哨兵 ROS2 自瞄与导航集成。{profile.location}，{profile.internshipSchedule}。
+              豫章师范学院软件工程本科（2029届）。独立完成 <strong>RM2026 步兵 9 路电机整车电控</strong> 与 <strong>RM2027 哨兵实车 3D 激光定位及边转边导航全栈</strong>，获 AIC 智慧社区全国二等奖，编写并验证 <strong>68 讲 STM32 双轨与 OTA 课程</strong>。{profile.location}，{profile.internshipSchedule}。
             </p>
             <div className="personal-actions">
               <a
@@ -84,9 +84,9 @@ export function HomePage() {
             </div>
             <ol className="stack-layers">
               <li>
-                <span className="layer-tag">L4 · AUTONOMY</span>
-                <strong>ROS2 · Point-LIO · small_gicp · Nav2</strong>
-                <p>自瞄联调 · 全向路径跟踪 · 红外/双视角实车视觉</p>
+                <span className="layer-tag">L4 · AUTONOMY &amp; SPIN-NAV</span>
+                <strong>ROS 2 Humble · Mid-360 · Point-LIO · small_gicp</strong>
+                <p>实车 5–6 cm 全局首锁 · 0.08 s 相位超前边转边导航</p>
               </li>
               <li>
                 <span className="layer-tag">L3 · BRIDGE</span>
@@ -111,7 +111,7 @@ export function HomePage() {
           <div className="metric-item">
             <span className="metric-eyebrow">ROBOMASTER</span>
             <strong>全国 16 强 / 32 强</strong>
-            <p>1v1 &amp; 3v3 独立整车电控实机交付</p>
+            <p>15.9 kg 实车 3D 边转边导航 · 5–6 cm 首锁</p>
           </div>
           <div className="metric-item">
             <span className="metric-eyebrow">OPEN SOURCE</span>
@@ -119,14 +119,14 @@ export function HomePage() {
             <p>上游 main 已合并 · 构建提速 5%–7%</p>
           </div>
           <div className="metric-item">
+            <span className="metric-eyebrow">SMART COMMUNITY</span>
+            <strong>全国二等奖 · 省赛一等</strong>
+            <p>仿真 + MO-ASSEMBOTS-X 实车 · 76 项单测</p>
+          </div>
+          <div className="metric-item">
             <span className="metric-eyebrow">FIRMWARE &amp; OTA</span>
             <strong>68 讲双轨课程</strong>
             <p>独立编写并验证 · Bootloader &amp; 三通道 OTA</p>
-          </div>
-          <div className="metric-item">
-            <span className="metric-eyebrow">SIM &amp; REAL CAR</span>
-            <strong>19 + 57 项单测</strong>
-            <p>智慧社区省赛一等奖 &amp; 国赛实车代码</p>
           </div>
         </div>
       </section>
@@ -217,7 +217,7 @@ export function HomePage() {
             <h3><Link to={"/projects/" + gazeboContribution.slug}>Gazebo Sim CMake 构建系统优化</Link></h3>
             <p>扩展 <code>gz_add_system</code>，在测试构建中引入 PIC OBJECT library 复用插件与单测编译产物，按维护者评审补齐 <code>PRIVATE_COMPILE_OPTIONS</code> 属性透传，消除 8 个核心系统的重复编译。</p>
             <p className="opensource-sub">
-              公开工程仓库：<a href="https://github.com/czself/stm_regis_hal" target="_blank" rel="noreferrer">stm_regis_hal (68讲/OTA)</a> · <a href="https://github.com/czself/smart-community" target="_blank" rel="noreferrer">smart-community (仿真+实车)</a> · <a href="https://github.com/czself/gimbal" target="_blank" rel="noreferrer">gimbal (双轴云台)</a>
+              公开工程仓库：<a href="https://github.com/czself/rm2027-sentry" target="_blank" rel="noreferrer">rm2027-sentry (实车 3D 边转边导航)</a> · <a href="https://github.com/czself/stm_regis_hal" target="_blank" rel="noreferrer">stm_regis_hal (68讲/OTA)</a> · <a href="https://github.com/czself/smart-community" target="_blank" rel="noreferrer">smart-community (国二实车)</a> · <a href="https://github.com/czself/gimbal" target="_blank" rel="noreferrer">gimbal</a>
             </p>
           </div>
           <div className="opensource-spotlight-stats">
@@ -246,9 +246,9 @@ export function HomePage() {
             <span>团队对抗赛 · 整车电控联调</span>
           </li>
           <li className="award-card">
-            <span className="award-badge">PROVINCIAL 1ST</span>
-            <strong>智慧社区巡检 省赛一等奖</strong>
-            <span>ROS / Gazebo 导航与视觉联调</span>
+            <span className="award-badge">NATIONAL 2ND · PROV 1ST</span>
+            <strong>智慧社区巡检 全国二等奖</strong>
+            <span>省赛一等奖 · ROS 仿真与实车视觉</span>
           </li>
           {certifications.map(cert => (
             <li className="award-card award-card--cert" key={cert.title}>

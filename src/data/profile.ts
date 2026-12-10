@@ -5,7 +5,7 @@ export const profile = {
   role: "嵌入式 · 机器人电控",
   headline: "嵌入式软件 / 机器人电控实习",
   introduction:
-    "独立完成 RM2026 步兵整车电控与联调，现推进 RM2027 哨兵自瞄与导航集成。项目实践覆盖 STM32、FreeRTOS、多电机控制、ROS2 与 Gazebo 仿真联调。",
+    "独立完成 RM2026 步兵 9 路电机整车电控（全国16强/32强）与 RM2027 哨兵实车 3D 激光定位及边转边导航闭环。实践覆盖 STM32 寄存器/HAL、FreeRTOS、Bootloader/OTA、ROS / ROS 2 实车导航与 Gazebo 上游开源贡献。",
   education: "豫章师范学院 · 软件工程本科（在读）",
   graduation: "2025 - 2029",
   classYear: "2029届",

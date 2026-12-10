@@ -1,28 +1,25 @@
 // Approved project copy; shared by the resume and project pages.
 export const rmTechnicalProjects = {
   "rm2027-sentinel": {
-    "role": "自瞄与导航集成 · 研发中",
+    "role": "全栈电控与实车 3D 导航 · 独立开发",
     "technologies": [
-      "ROS2",
-      "Point-LIO",
+      "ROS 2 Humble",
+      "Mid-360 / Point-LIO",
       "small_gicp",
-      "Nav2",
-      "ThetaStar",
-      "PB OmniPID",
-      "STM32F407"
+      "Nav2 / Spin-Nav",
+      "STM32F407",
+      "FreeRTOS"
     ],
     "compactBullets": [
-      "自瞄：接入海康工业相机与开源视觉工程，使用装甲板识别、PnP 和 EKF 跟踪链路；适配 UART / DMA、CRC16 与目标数据接口。",
-      "云台：结合目标三维位置与 IMU 姿态生成角度参考，按周期限速，处理累计 Yaw、Pitch 软限位及目标切换保持。",
-      "定位（仿真）：集成 MID360 点云 / IMU、Point-LIO 里程计和 small_gicp 先验点云配准，开展 Gazebo 定位联调。",
-      "导航（仿真）：集成 Nav2、ThetaStar 全局规划、PB OmniPID 全向跟踪及 CollisionMonitor，联调速度接口、路径跟踪和碰撞保护。"
+      "实车 3D 定位：15.9 kg 倒装 Mid-360 实机部署 Point-LIO + small_gicp，实扫去噪先验点云回环 Z 抖动 3.1 cm；自研 auto_init_pose_3d 全局自动初始化，实测首锁中位误差 5–6 cm。",
+      "边转边导航：自研 spin_cmd_mixer 接入 PB OmniPID 与 collision_monitor，行进 3.4 rad/s 小陀螺加入 0.08 s 相位超前解耦消除画弧/螺旋；到点在健康门控下切换 5.5 rad/s 原地驻守。",
+      "电控与防护：C-Board（STM32F407/FreeRTOS）实现 100 W 功率友好运动解耦与 UART/DMA+CRC16 通信；实时 /scan 切片（0.12–1.20 m）检出 20 cm 高地边缘并配置四层防撞阻尼。"
     ],
     "bullets": [
-      "视觉自瞄接入：基于 ROS2 接入海康工业相机与开源自瞄工程，集成装甲板识别、PnP 位姿解算及 EKF 目标跟踪链路；适配视觉目标输出坐标系与通信数据结构，使用 UART/DMA、CRC16 和流式拆包适配上下位机目标与姿态数据收发。",
-      "云台视觉控制：结合目标三维位置与当前 IMU 姿态生成 Yaw/Pitch 角度参考，按角速度上限与控制周期限制参考增量；处理 Yaw 多圈连续性、Pitch 软限位及目标切换保持，修正相对误差向旧参考重复累加的问题。",
-      "激光惯性定位：围绕 MID360 点云与 IMU 数据接口集成 Point-LIO 里程计，通过 small_gicp 将实时点云与先验点云地图配准，建立局部里程计与全局地图定位链路，在 Gazebo 中开展定位仿真联调。",
-      "全局规划与全向跟踪：基于 Nav2 接入 ThetaStar 全局路径规划与 PB OmniPID 全向路径跟踪，对接底盘平移速度和角速度接口，开展路径规划、跟踪控制与坐标变换联调。",
-      "避障保护：在速度输出端接入 CollisionMonitor，配置点云观测、减速区、停车区与接近保护，过滤导航速度指令后送入底盘控制接口；在 Gazebo 场景中开展定位、路径跟踪与避障联调。"
+      "实车 3D 建图与抗漂移重定位：在 15.9 kg 45° X 型全向哨兵（云台倒装 Livox Mid-360、100 W 功率上限）上部署 ROS 2 Humble 定位链路（Mid-360 → Point-LIO → odom_base_bridge → cloud_to_odom → small_gicp_relocalization），实扫去噪先验点云回环 Z 抖动 3.1 cm。",
+      "全局自动初始化与地形感知：编写 auto_init_pose_3d.py，采用 2D 墙体相关初筛 + 3D KD-Tree 校验实现启动无人工重定位，实测首锁中位误差 ~5–6 cm；实时 /scan 切片高度 0.12–1.20 m（自滤半径 0.38 m），可靠检出 20 cm RMUL 高地边缘。",
+      "边转边导航与相位超前解耦：打通 PB OmniPID → spin_cmd_mixer → velocity_smoother → collision_monitor → /cmd_vel；行进间叠加 3.4 rad/s 小陀螺并引入 0.08 s 相位超前解耦补偿，消除旋转平移画弧与末段螺旋；到点后在 /nav_active && /gicp_healthy 门控下切换 5.5 rad/s 高速原地驻守。",
+      "整车防护与多场景验证：配置四层防撞与阻尼参数（0.40/0.43/0.58/0.78/1.25 m）并适配海康相机自瞄通信链路（UART/DMA、CRC16）；同步完成单机器人 Gazebo 0.3/0.5/0.8 m/s 分档与中断/障碍仿真验证。"
     ]
   },
   "rm2026-infantry": {
@@ -36,16 +33,34 @@ export const rmTechnicalProjects = {
       "Yaw 前馈"
     ],
     "compactBullets": [
-      "底盘：四轮全向逆解与云台 / 车体系转换，Yaw 角差闭环跟随；小陀螺采用旋转优先轮速分配。",
-      "云台：BMI088 / EKF 与双 GM6020 串级 PID，估计基座转速并加入 Yaw 电流前馈；处理制动 / 保持切换与 Pitch 软限位。",
-      "发射：摩擦轮速度闭环、单发位置闭环与连发速度闭环；请求锁存、就绪门控、堵转反转重试及失败锁止。",
-      "系统：在团队共用 FreeRTOS 框架上独立集成整车应用，通过 CAN 控制 9 路电机，接入命令过期、反馈超时与失联保护，完成实机联调。"
+      "底盘与云台：四轮全向逆解与旋转优先轮速分配；BMI088 / EKF + 双 GM6020 串级 PID，估计基座转速并加入 Yaw 电流前馈与 Pitch 软限位。",
+      "发射与系统：摩擦轮双阈值门控、单发请求锁存、连发联合判堵与有限重试锁止；基于 FreeRTOS + CAN 控制 9 路电机，接入命令过期、反馈超时与失联保护并完成实机联调。"
     ],
     "bullets": [
       "全向底盘控制：集成四轮全向底盘逆运动学及云台系／车体系速度转换，通过 Yaw 角差闭环实现底盘跟随；小陀螺模式采用旋转优先轮速分配，在轮速约束下保留平移能力。",
       "云台姿态与串级控制：接入 BMI088／EKF 姿态反馈与双 GM6020 角度／角速度串级 PID，结合 IMU 角速度和电机反馈估计基座转速并加入 Yaw 电流前馈；实现速度、制动、角度保持切换及 Pitch 软限位。",
       "发射机构控制：采用摩擦轮速度闭环、单发位置闭环及连发速度闭环，设计就绪门控、单发请求锁存与待发管理；基于指令、转速及控制输出联合判堵，执行限时反转、有限重试与失败锁止。",
       "整车软件集成：在团队共用 FreeRTOS 框架上独立集成底盘、云台和发射应用，通过 CAN 控制 9 路电机；组织姿态、电机与应用控制任务，接入命令过期、反馈超时及失联保护，完成整车实机联调。"
+    ]
+  },
+  "smart-community-ros": {
+    "role": "全国二等奖 / 省赛一等奖 · 仿真与实车全栈",
+    "technologies": [
+      "ROS Noetic",
+      "MO-ASSEMBOTS-X",
+      "Gazebo",
+      "C++ / Python",
+      "红外 / 视觉",
+      "离线重放"
+    ],
+    "compactBullets": [
+      "省赛仿真（省赛一等奖）：ROS Noetic + Gazebo 集成 GMapping/AMCL/Navfn 与 C++ ForwardPathFollower 完成十点巡检与交规门控；隔离 Py3.8 ROS 与 Py3.12 PaddleOCR/YOLO 跨环境视觉接口。",
+      "国赛实车（全国二等奖 · MO-ASSEMBOTS-X）：实现站点时序调度、亮灯饱和中心判据、停车区双视角按方位去重、红外逐层热点检测与原图位姿异步留存重放；通过 19 项仿真 + 57 项实车离线单测。"
+    ],
+    "bullets": [
+      "省赛 Gazebo 仿真导航（省赛一等奖）：基于 ROS Noetic 集成 GMapping 建图、AMCL 与轮式里程计定位、Navfn 全局规划与 C++ ForwardPathFollower 路径跟踪，完成十点巡检、白线禁行与红绿灯速度门控；解耦 Python 3.8 ROS 容器与 Python 3.12 PaddleOCR/YOLO 环境。",
+      "国赛实车任务与多模态视觉（全国二等奖 · MO-ASSEMBOTS-X）：对接车载移动与裁判上报接口，按站点管理用时预算与异常重试；实现亮灯饱和中心判据（light_white）、停车区双视角按方位去重（bikes）与红外图像逐层热点检测（thermal）。",
+      "可观测性与离线回归体系：设计原图与位姿异步留存及重放索引（raw_frames）支撑练习模式离线复盘；公开仓库通过 19 项省赛仿真测试与 57 项国赛实车源码测试。"
     ]
   }
 } as const;

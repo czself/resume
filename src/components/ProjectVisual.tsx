@@ -56,7 +56,7 @@ export function ProjectVisual({ project, compact = false }: Props) {
           </div>
           <div className="map-caption">
             {project.slug === "rm2027-sentinel"
-              ? "Point-LIO · small_gicp · Nav2 · UART / DMA"
+              ? "Mid-360 · Point-LIO · small_gicp · 0.08 s Spin-Nav"
               : "CAN 1Mbps · BMI088 · 串级 PID · Yaw 前馈"}
           </div>
         </div>
@@ -65,7 +65,7 @@ export function ProjectVisual({ project, compact = false }: Props) {
         <div className="community-map">
           <div className="community-col">
             <span>GAZEBO SIM</span>
-            <strong>省赛仿真</strong>
+            <strong>省赛一等奖</strong>
             <small>GMapping · AMCL · Navfn</small>
           </div>
           <div className="community-arrow" aria-hidden="true">⇄</div>
@@ -77,10 +77,10 @@ export function ProjectVisual({ project, compact = false }: Props) {
           <div className="community-arrow" aria-hidden="true">⇄</div>
           <div className="community-col">
             <span>MO-ASSEMBOTS-X</span>
-            <strong>国赛实车</strong>
+            <strong>国赛二等奖实车</strong>
             <small>原图留存 · 离线重放</small>
           </div>
-          <div className="map-caption">19 SIM TESTS · 57 REAL-CAR TESTS · PROVINCIAL 1ST</div>
+          <div className="map-caption">NATIONAL 2ND · PROVINCIAL 1ST · 19 + 57 TESTS</div>
         </div>
       )}
       {project.visual === "gimbal" && (

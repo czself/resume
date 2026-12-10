@@ -74,9 +74,21 @@
   .resume-award { flex-wrap: nowrap; gap: 12px; font-size: 10pt; }
   .resume-section > .resume-training-date { font-size: 9pt; }
   .resume-skills { gap: 2px; }
-  .resume-page:not(.resume-page--full) .resume-section { padding-top: 6px; }
+  .resume-page:not(.resume-page--full) .resume-header { padding-bottom: 5px; }
+  .resume-page:not(.resume-page--full) .resume-header h1 { font-size: 22pt; }
+  .resume-page:not(.resume-page--full) .resume-contact { gap: 2px; padding-block: 5px 5px; font-size: 8.5pt; }
+  .resume-page:not(.resume-page--full) .resume-section { padding-top: 5px; }
+  .resume-page:not(.resume-page--full) .resume-section h2 { margin-bottom: 4px; padding-bottom: 2px; font-size: 10pt; }
+  .resume-page:not(.resume-page--full) .resume-education,
+  .resume-page:not(.resume-page--full) .resume-award { font-size: 9.2pt; }
+  .resume-page:not(.resume-page--full) .resume-project-heading { margin-bottom: 2px; }
+  .resume-page:not(.resume-page--full) .resume-project-heading strong { font-size: 9.6pt; }
+  .resume-page:not(.resume-page--full) .resume-project-heading span { font-size: 8.4pt; }
   .resume-page:not(.resume-page--full) .resume-section > p,
   .resume-page:not(.resume-page--full) .resume-skills p,
-  .resume-page:not(.resume-page--full) .resume-project ul { line-height: 1.4; }
-  .resume-page:not(.resume-page--full) .resume-projects { gap: 6px; }
+  .resume-page:not(.resume-page--full) .resume-project ul { font-size: 9.2pt; line-height: 1.33; }
+  .resume-page:not(.resume-page--full) .resume-section > .resume-extra { margin-top: 4px; font-size: 9pt; }
+  .resume-page:not(.resume-page--full) .resume-projects { gap: 5px; }
+  .resume-page:not(.resume-page--full) .resume-awards,
+  .resume-page:not(.resume-page--full) .resume-skills { gap: 1.5px; }
 }

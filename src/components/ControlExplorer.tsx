@@ -36,15 +36,15 @@ const controlPaths = [
     slug: "rm2026-infantry", link: "查看发射状态管理",
   },
   {
-    id: "vision", label: "视觉协同", code: "SENTRY / WIP", title: "从相对目标，生成连续控制参考",
+    id: "vision", label: "哨兵实车 3D 导航", code: "SENTRY / REAL ROBOT", title: "倒装 3D 激光定位与 0.08 s 相位超前边转边导航",
     steps: [
-      ["01 / LINK", "视觉串口目标", "UART · CRC16 · 链路状态"],
-      ["02 / POLICY", "ACCEPT / HOLD / REJECT", "类型、距离、装甲数量 · 切换计数"],
-      ["03 / REFERENCE", "以当前 IMU 姿态换算", "按周期限速推进 · 保留累计 Yaw"],
-      ["04 / DIAGNOSIS", "SPIN_AIM 与许可诊断", "底盘 / 云台协同 · 拒绝原因记录"],
+      ["01 / 3D LOC", "Mid-360 → Point-LIO", "small_gicp 先验配准 · 回环 Z 抖动 3.1 cm"],
+      ["02 / AUTO INIT", "无人工全局首锁", "2D 墙体相关 + 3D KD-Tree · 首锁 5–6 cm"],
+      ["03 / SPIN MIXER", "3.4 rad/s 边转边走", "0.08 s 相位超前解耦 · 消除画弧与螺旋"],
+      ["04 / GUARD", "5.5 rad/s 门控驻守", "四层防撞阻尼 · 0.12–1.20 m 高地切片"],
     ],
-    note: "RM2027 自瞄链路采用目标策略、参考生成与视觉通信；导航集成 Point-LIO / small_gicp 和 Nav2，在 Gazebo 中联调。",
-    slug: "rm2027-sentinel", link: "查看哨兵本赛季进展",
+    note: "已在 15.9 kg、100 W 功率约束哨兵实机与实扫 3D 地图跑通，全栈源码公开于 czself/rm2027-sentry。",
+    slug: "rm2027-sentinel", link: "查看哨兵实车全栈方案",
   },
 ] as const;
 
