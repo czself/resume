@@ -29,6 +29,13 @@
 .resume-actions { flex-wrap: wrap; }
 .resume-note a { margin-inline: 3px; color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
 .resume-open-source a { color: #263e62; text-decoration: underline; text-underline-offset: 2px; }
+.resume-open-source > p > a { margin-right: .5em; font-weight: 600; }
+.resume-open-source > p + p { margin-top: .25em; }
+@media screen and (max-width: 680px) {
+  .resume-open-source > p > a { display: block; }
+  .resume-open-source > p + p { margin-top: .75em; }
+  .resume-open-source .resume-project-heading strong { text-wrap: balance; }
+}
 .knowledge-map { min-height: 207px; display: grid; align-content: center; gap: 18px; padding: 24px; font: 10px var(--mono); }
 .knowledge-map > span { color: var(--quiet); font-size: 8px; letter-spacing: .1em; }
 .knowledge-stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }

@@ -1,7 +1,7 @@
 import { rmTechnicalProjects } from "./rm-project-content";
 
 export const expandedSummary =
-  "独立完成 RM2026 步兵 9 路电机整车电控（1v1 全国16强 / 3v3 全国32强）与 RM2027 哨兵实车 3D 激光定位及边转边导航闭环（5–6 cm 首锁、0.08 s 相位超前解耦）；向 Gazebo Sim 上游合入 CMake 构建优化 PR #4162。工程能力覆盖 STM32 寄存器/HAL 底层、FreeRTOS、Bootloader/三通道 OTA、CAN 电机控制及 ROS / ROS 2 实车导航。";
+  "独立完成 RM2026 步兵 9 路电机整车电控（1v1 全国16强 / 3v3 全国32强）与 RM2027 哨兵实车 3D 激光定位及边转边导航（5–6 cm 首锁、0.08 s 相位超前解耦）。基于 STM32 和 FreeRTOS 实现 CAN 电机控制，开发支持 UART、CAN、LoRa 的 Bootloader。为嵌入式 Protobuf 库 Nanopb 修复嵌套遍历错误，为 Gazebo Sim 优化 CMake 构建，两项 PR 均已合并。";
 
 export const expandedProjects = rmTechnicalProjects;
 

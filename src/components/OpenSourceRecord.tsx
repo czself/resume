@@ -1,19 +1,24 @@
 import { Link } from "react-router";
-import { gazeboContribution as contribution } from "../data/open-source";
+import { gazeboContribution as contribution, nanopbContribution } from "../data/open-source";
 
 export function OpenSourceRecord() {
   return <section className="record-section upstream-record" aria-labelledby="upstream-record-title">
     <div className="record-description">
       <p className="section-label">03 / UPSTREAM VALIDATION</p>
-      <h2 id="upstream-record-title" tabIndex={-1}>上游合并，<br />附带构建与回归记录。</h2>
-      <p>Gazebo Sim PR #4162 的验证记录包含 38 项单测、43 项集成用例，以及测试构建、增量编译、插件加载与安装路径检查。改动经维护者评审后，于 2026.11.06（北京时间）合并至 main。</p>
+      <h2 id="upstream-record-title" tabIndex={-1}>开源贡献与回归测试</h2>
+      <p>Nanopb PR #1259 于 {nanopbContribution.mergedDate} 合入 master。回归测试先触发子消息回调失败，再触发嵌套超限，检查栈帧和字段迭代器是否恢复。放宽上限后，使用原状态重试成功。</p>
+      <div className="record-links">
+        <a className="button button-primary" href={nanopbContribution.url} target="_blank" rel="noreferrer">Nanopb PR #1259 ↗</a>
+        <Link className="text-link" to={"/projects/" + nanopbContribution.slug}>查看修复与测试 ↗</Link>
+      </div>
+      <p>Gazebo Sim PR #4162 于 {contribution.mergedDate} 合入 main。验证覆盖 38 项单测、43 项集成用例，以及测试构建、增量编译、插件加载与安装路径。</p>
       <dl className="record-conditions">
         <div><dt>验证环境</dt><dd>Ubuntu 24.04 · GCC 13.3 · CMake 3.28.3 · Ninja Debug；GUI 与 Python bindings 关闭。</dd></div>
         <div><dt>兼容性检查</dt><dd>8 个插件关闭测试构建、构建树及暂存安装加载；安装导出不包含内部对象目标。静态库验证覆盖 Breadcrumbs。</dd></div>
         <div><dt>性能来源</dt><dd>维护者在其机器测得构建 wall/CPU 耗时降低约 5%-7%，原始反馈见上游评审。</dd></div>
         <div><dt>记录依据</dt><dd>用例与构建结果来自 PR 验证说明；本页展示其条件和记录入口。</dd></div>
       </dl>
-      <div className="record-links"><a className="button button-primary" href={contribution.url} target="_blank" rel="noreferrer">查看上游 PR 与验证记录 <span aria-hidden="true">↗</span></a><Link className="text-link" to={"/projects/" + contribution.slug}>阅读贡献详情 <span aria-hidden="true">↗</span></Link></div>
+      <div className="record-links"><a className="button button-primary" href={contribution.url} target="_blank" rel="noreferrer">Gazebo Sim PR #4162 <span aria-hidden="true">↗</span></a><Link className="text-link" to={"/projects/" + contribution.slug}>查看构建优化 <span aria-hidden="true">↗</span></Link></div>
     </div>
     <div className="record-panel upstream-validation-panel">
       <div className="record-panel-header"><span>GAZEBO SIM / PR #4162</span><span>上游已合并</span></div>

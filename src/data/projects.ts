@@ -1,5 +1,6 @@
 import type { Project } from "./types";
 import { gazeboProject } from "./gazebo-project";
+import { nanopbProject } from "./nanopb-project";
 
 export const projects: Project[] = [
   {
@@ -540,6 +541,7 @@ export const projects: Project[] = [
       },
     ],
   },
+  nanopbProject,
   gazeboProject,
 ];
 

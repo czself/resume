@@ -1,7 +1,7 @@
 import { rmTechnicalProjects } from "./rm-project-content";
 
 export const resumeSummary =
-  "独立完成 RM2026 步兵 9 路电机整车电控（全国16强/32强）与 RM2027 哨兵实车 3D 激光定位及边转边导航闭环；向 Gazebo Sim 上游合入构建优化 PR #4162；独立编写并验证 68 讲 STM32 双轨与多通道 OTA 课程。";
+  "独立完成 RM2026 步兵 9 路电机整车电控（全国16强/32强）及 RM2027 哨兵 3D 激光定位与边转边导航。编写并验证 68 讲 STM32 双轨与 OTA 课程。提交的 Nanopb 遍历修复和 Gazebo Sim 构建优化均已合并。";
 
 export const resumeProjectPeriods: Record<string, string> = {
   "rm2027-sentinel": "2026.10 - 至今",

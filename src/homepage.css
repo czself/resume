@@ -604,7 +604,7 @@
   /* Open Source Spotlight */
   .opensource-spotlight {
     display: grid;
-    grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.85fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 28px;
     padding: 28px 30px;
     border: 1px solid rgba(56, 189, 248, 0.22);
@@ -634,27 +634,14 @@
     color: #e0f2fe;
     font: 12px var(--mono);
   }
-  .opensource-sub { margin-top: 14px !important; color: #94a3b8 !important; font-size: 13px !important; }
+  .opensource-spotlight .opensource-sub {
+    grid-column: 1 / -1;
+    padding-top: 16px;
+    border-top: 1px solid rgba(148, 163, 184, 0.2);
+    color: #94a3b8;
+    font-size: 13px;
+  }
   .opensource-sub a { color: #7dd3fc; font-weight: 500; }
-  .opensource-spotlight-stats {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    align-content: center;
-  }
-  .opensource-spotlight-stats > div {
-    padding: 14px 16px;
-    border: 1px solid rgba(148, 163, 184, 0.14);
-    border-radius: 10px;
-    background: rgba(6, 8, 13, 0.55);
-  }
-  .opensource-spotlight-stats strong {
-    display: block;
-    color: #e0f2fe;
-    font: 700 20px var(--mono);
-    letter-spacing: -0.03em;
-  }
-  .opensource-spotlight-stats span { display: block; margin-top: 4px; color: #94a3b8; font-size: 11.5px; }
 
   /* Honors & Campus Bento */
   .personal-awards {

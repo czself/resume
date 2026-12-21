@@ -6,7 +6,7 @@ import { ProjectVisual } from "../components/ProjectVisual";
 import { TrainingCertificate } from "../components/TrainingCertificate";
 import { publicAsset, resumeDocumentVersion } from "../data/assets";
 import { campusExperience, certifications } from "../data/achievements";
-import { gazeboContribution } from "../data/open-source";
+import { gazeboContribution, nanopbContribution } from "../data/open-source";
 import { projects } from "../data/projects";
 import { profile } from "../data/profile";
 
@@ -115,8 +115,8 @@ export function HomePage() {
           </div>
           <div className="metric-item">
             <span className="metric-eyebrow">OPEN SOURCE</span>
-            <strong>Gazebo PR #4162</strong>
-            <p>上游 main 已合并 · 构建提速 5%–7%</p>
+            <strong>Nanopb · Gazebo Sim</strong>
+            <p>嵌入式 C 修复与 CMake 构建优化均已合并</p>
           </div>
           <div className="metric-item">
             <span className="metric-eyebrow">SMART COMMUNITY</span>
@@ -209,23 +209,25 @@ export function HomePage() {
           <h2 id="opensource-heading">开源贡献与公开代码</h2>
         </div>
         <div className="opensource-spotlight">
-          <div className="opensource-spotlight-main">
+          <article>
             <div className="opensource-card-top">
-              <span className="opensource-badge">MERGED · UPSTREAM MAIN</span>
-              <a href={gazeboContribution.url} target="_blank" rel="noreferrer">gazebosim/gz-sim PR #4162 ↗</a>
+              <span className="opensource-badge">MERGED · {nanopbContribution.mergedDate}</span>
+              <a href={nanopbContribution.url} target="_blank" rel="noreferrer">{nanopbContribution.repository} PR #{nanopbContribution.pr} ↗</a>
+            </div>
+            <h3><Link to={"/projects/" + nanopbContribution.slug}>Nanopb 嵌套遍历状态修复</Link></h3>
+            <p>修复嵌入式 Protobuf 库中 <code>pb_walk()</code> 出错后停在子消息的问题。按入口深度回退栈帧，恢复调用方的字段迭代器。回归测试覆盖回调失败、超出深度限制和复用原状态重试。</p>
+          </article>
+          <article>
+            <div className="opensource-card-top">
+              <span className="opensource-badge">MERGED · {gazeboContribution.mergedDate}</span>
+              <a href={gazeboContribution.url} target="_blank" rel="noreferrer">{gazeboContribution.repository} PR #{gazeboContribution.pr} ↗</a>
             </div>
             <h3><Link to={"/projects/" + gazeboContribution.slug}>Gazebo Sim CMake 构建系统优化</Link></h3>
-            <p>扩展 <code>gz_add_system</code>，在测试构建中引入 PIC OBJECT library 复用插件与单测编译产物，按维护者评审补齐 <code>PRIVATE_COMPILE_OPTIONS</code> 属性透传，消除 8 个核心系统的重复编译。</p>
-            <p className="opensource-sub">
-              公开工程仓库：<a href="https://github.com/czself/rm2027-sentry" target="_blank" rel="noreferrer">rm2027-sentry (实车 3D 边转边导航)</a> · <a href="https://github.com/czself/stm_regis_hal" target="_blank" rel="noreferrer">stm_regis_hal (68讲/OTA)</a> · <a href="https://github.com/czself/smart-community" target="_blank" rel="noreferrer">smart-community (国二实车)</a> · <a href="https://github.com/czself/gimbal" target="_blank" rel="noreferrer">gimbal</a>
-            </p>
-          </div>
-          <div className="opensource-spotlight-stats">
-            <div><strong>8</strong><span>迁移复用系统</span></div>
-            <div><strong>2 → 1</strong><span>源码编译次数</span></div>
-            <div><strong>-5%~7%</strong><span>维护者实测耗时</span></div>
-            <div><strong>38 / 43</strong><span>单测 / 集成通过</span></div>
-          </div>
+            <p>扩展 <code>gz_add_system</code>，让 8 个系统的插件和单测共享目标文件，同一份实现从编译两次减为一次。通过 38 项单测和 43 项集成测试，维护者在自己的机器上测得构建耗时降低 5%–7%。</p>
+          </article>
+          <p className="opensource-sub">
+            公开工程仓库　<a href="https://github.com/czself/rm2027-sentry" target="_blank" rel="noreferrer">rm2027-sentry (实车 3D 边转边导航)</a> · <a href="https://github.com/czself/stm_regis_hal" target="_blank" rel="noreferrer">stm_regis_hal (68讲/OTA)</a> · <a href="https://github.com/czself/smart-community" target="_blank" rel="noreferrer">smart-community (国二实车)</a> · <a href="https://github.com/czself/gimbal" target="_blank" rel="noreferrer">gimbal</a>
+          </p>
         </div>
       </section>
 

@@ -130,3 +130,9 @@
   .build-targets small { font-size: 9px; }
   .upstream-source-note { padding-inline: 16px; }
 }
+.upstream-record .record-description > p + .record-links { margin: 16px 0 26px; }
+.visual-walk-state .knowledge-map { font-size: 13px; }
+.visual-walk-state .knowledge-map > span,
+.visual-walk-state .knowledge-stages small,
+.visual-walk-state .knowledge-map > p { font-size: 11px; color: #a7bad4; }
+.visual-walk-state .knowledge-stages > div:last-child { color: #95e9ce; border-color: #456e65; background: #122723; }

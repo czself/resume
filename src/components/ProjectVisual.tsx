@@ -14,6 +14,7 @@ const visualLabels: Record<Project["visual"], string> = {
   terminal: "TOOLING / TERMINAL INTERFACE",
   knowledge: "KNOWLEDGE TOOL / RULE DESIGN",
   "build-reuse": "UPSTREAM CONTRIBUTION / PR #4162",
+  "walk-state": "NANOPB / PR #1259",
 };
 
 export function ProjectVisual({ project, compact = false }: Props) {
@@ -106,6 +107,17 @@ export function ProjectVisual({ project, compact = false }: Props) {
           <div className="firmware-foot">REGISTERS <b>↔</b> HAL <i>·</i> 68 LESSONS · IAP &amp; MULTICHANNEL OTA</div>
         </div>
       )}
+      {project.visual === "walk-state" && (
+        <div className="knowledge-map">
+          <span>pb_walk() · 同一状态下的回归测试</span>
+          <div className="knowledge-stages">
+            <div>回调失败<small>恢复迭代器</small></div>
+            <div>嵌套超限<small>保留父栈帧</small></div>
+            <div>调整上限<small>重试成功</small></div>
+          </div>
+          <p>三次调用复用同一个 pb_walk_state_t</p>
+        </div>
+      )}
       {project.visual === "knowledge" && (
         <div className="knowledge-map">
           <span>RM TECHNICAL NOTES</span>
@@ -124,7 +136,7 @@ export function ProjectVisual({ project, compact = false }: Props) {
           <div className="terminal-status"><span>RUST</span><span>UTF-8</span><span>LINE 03 : COL 01</span></div>
         </div>
       )}
-      {!compact && <div className="schematic-caption">结构示意图，非实机照片</div>}
+      {!compact && <div className="schematic-caption">{project.visual === "walk-state" ? "common_unittests · 回归测试流程" : "结构示意图，非实机照片"}</div>}
     </div>
   );
 }
