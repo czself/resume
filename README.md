@@ -1,6 +1,12 @@
-# 施震 · 嵌入式与机器人作品集
+# 施震 · 嵌入式软件与机器人电控作品集
 
-个人作品集与实习简历，围绕 ROS 仿真、STM32 控制、FreeRTOS 与机器人团队协作项目。首页以真实仿真截图和验收数据作为主案例，再展开项目档案、技能方向与简历；项目内容与页面组件分离，详情页链接到对应仓库和验证记录。
+[在线作品集](https://czself.github.io/resume/) · [一页投递版](https://czself.github.io/resume/#/resume) · [两页完整版](https://czself.github.io/resume/#/resume/full) · [测试记录](https://czself.github.io/resume/#/evidence)
+
+我在 RoboMaster 项目中做整车电控与自主导航。这个站点把机器人项目、实车记录、开源贡献和可下载简历放在一起。
+
+- **机器人项目。** 从 [RM2027 哨兵](https://czself.github.io/resume/#/projects/rm2027-sentinel)查看三维定位和边转边导航，从 [RM2026 步兵](https://czself.github.io/resume/#/projects/rm2026-infantry)查看九路电机控制、双轴云台和联调过程。
+- **已合并的开源贡献。** [Nanopb #1259](https://github.com/nanopb/nanopb/pull/1259) 修复嵌套遍历出错后的状态恢复问题。[Gazebo Sim #4162](https://github.com/gazebosim/gz-sim/pull/4162) 让 8 个系统的插件与单测复用目标文件。
+- **简历导出。** 网页共享[项目数据](src/data/projects.ts)和[开源贡献记录](src/data/open-source.ts)，提供一页和两页两种 A4 排版。每版都可打印，另附 PDF 和可编辑 Word 文件。
 
 ## 技术栈与内容架构
 
@@ -25,16 +31,18 @@
 
 ## 页面
 
-- 首页：个人定位、项目数据概览、ROS 主案例实图与审计结果、嵌入式/机器人技能卡片。
-- 项目索引：按机器人、嵌入式、开发工具筛选。
-- 项目详情：架构、代码入口、数据口径与项目边界。
-- 简历：可下载的一页 A4 PDF，也可用浏览器打印窗口另存。
+| 入口 | 内容 |
+| --- | --- |
+| [项目索引](https://czself.github.io/resume/#/projects) | 按 RoboMaster、机器人、嵌入式、开源贡献筛选，也可搜索技术名或 PR 编号 |
+| [测试记录](https://czself.github.io/resume/#/evidence) | 实车与离线测试的环境、条件和代码入口 |
+| [一页简历](https://czself.github.io/resume/#/resume) | [PDF](public/resume.pdf) · [Word](public/resume.docx) |
+| [两页简历](https://czself.github.io/resume/#/resume/full) | [PDF](public/resume-full.pdf) · [Word](public/resume-full.docx) |
 
 ## 维护项目档案
 
 项目数据包含技术栈、事实数据、证据图、实现要点、验证范围和外部资源。[项目详情组件](src/pages/ProjectDetailPage.tsx)按项目标识读取这些字段。新增档案时可沿着 `#/projects` 列表和 `#/projects/<slug>` 详情核对分类、配图和证据链接。
 
-预览生产构建时，可直接打开详情页地址并刷新，检查静态站点下的路由和资源加载。打印简历前，在 `#/resume` 的浏览器打印预览中核对 A4 分页。
+预览生产构建时，可直接打开详情页地址并刷新，检查静态站点下的路由和资源加载。更新简历时，请核对 `#/resume` 和 `#/resume/full` 的 A4 分页，同步替换 `public/` 下的四份附件，并更新 [下载版本号](src/data/assets.ts)。
 
 ## GitHub Pages
 
