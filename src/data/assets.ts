@@ -1,4 +1,4 @@
-export const resumeDocumentVersion = "20261221-nanopb";
+export const resumeDocumentVersion = "20261224-v2";
 
 export function publicAsset(path: string) {
   return import.meta.env.BASE_URL + path.replace(/^\/+/, "");
