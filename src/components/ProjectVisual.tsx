@@ -8,6 +8,7 @@ type Props = {
 
 const visualLabels: Record<Project["visual"], string> = {
   "robot-system": "CONTROL ARCHITECTURE / ROBOMASTER",
+  "heavy-chassis": "8-AXIS CHASSIS / CAN1 + MIT",
   community: "SIM & REAL CAR / ROS NOETIC",
   gimbal: "CONTROL LOOP / SOURCE CONFIGURATION",
   firmware: "FIRMWARE COURSE / 00—67 · OTA",
@@ -60,6 +61,28 @@ export function ProjectVisual({ project, compact = false }: Props) {
               ? "Mid-360 · Point-LIO · small_gicp · 0.08 s Spin-Nav"
               : "CAN 1Mbps · BMI088 · 串级 PID · Yaw 前馈"}
           </div>
+        </div>
+      )}
+      {project.visual === "heavy-chassis" && (
+        <div className="community-map">
+          <div className="community-col">
+            <span>ID 1–4 · C620</span>
+            <strong>4× 麦轮</strong>
+            <small>角度外环 · 速度 PI</small>
+          </div>
+          <div className="community-arrow" aria-hidden="true">⇄</div>
+          <div className="community-col community-col--core">
+            <span>STM32F407 · CAN1</span>
+            <strong>8 轴串级</strong>
+            <small>四连杆几何 · 默认静默</small>
+          </div>
+          <div className="community-arrow" aria-hidden="true">⇄</div>
+          <div className="community-col">
+            <span>ID 5–8 · MIT</span>
+            <strong>2 履带 + 2 后腿</strong>
+            <small>J4310 · 4340 边界校验</small>
+          </div>
+          <div className="map-caption">378 SCENARIO SWEEP · TRACK ERR 4.88 → 0.066 RAD</div>
         </div>
       )}
       {project.visual === "community" && (

@@ -10,6 +10,7 @@ import "./resume-full.css";
 import "./portfolio-pages.css";
 import "./open-source.css";
 import "./homepage.css";
+import "./editorial-light.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>

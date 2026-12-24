@@ -1,5 +1,6 @@
 import type { Project } from "./types";
 import { gazeboProject } from "./gazebo-project";
+import { heavyChassisProject } from "./heavy-project";
 import { nanopbProject } from "./nanopb-project";
 
 export const projects: Project[] = [
@@ -139,6 +140,7 @@ export const projects: Project[] = [
       }
     ]
   },
+  heavyChassisProject,
   {
     "slug": "rm2026-infantry",
     "index": "02",
