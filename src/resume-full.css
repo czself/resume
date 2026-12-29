@@ -13,13 +13,21 @@
   .resume-full-sheets { display: block; }
   .resume-page--full .resume-sheet { max-width: none; }
   .resume-page--full .resume-sheet + .resume-sheet { break-before: page; page-break-before: always; }
-  .resume-page--full .resume-section { padding-top: 10px; }
+  .resume-page--full .resume-section { padding-top: 6pt; }
+  .resume-page--full .resume-sheet--page2 .resume-section { padding-top: 5pt; }
+  .resume-page--full .resume-sheet--page2 .resume-section:first-child { padding-top: 0; }
   .resume-page--full .resume-section > p,
   .resume-page--full .resume-skills p,
-  .resume-page--full .resume-project ul { font-size: 10.5pt; line-height: 1.5; }
-  .resume-page--full .resume-projects { gap: 11px; }
-  .resume-page--full .resume-project-heading { margin-bottom: 4px; }
-  .resume-page--full .resume-project-heading strong { font-size: 11pt; }
+  .resume-page--full .resume-project ul { font-size: 8.5pt; line-height: 1.36; }
+  .resume-page--full .resume-sheet--page2 .resume-section > p,
+  .resume-page--full .resume-sheet--page2 .resume-skills p,
+  .resume-page--full .resume-sheet--page2 .resume-project ul,
+  .resume-page--full .resume-sheet--page2 .resume-award-cell,
+  .resume-page--full .resume-sheet--page2 .resume-campus-list p { font-size: 8.15pt; line-height: 1.32; }
+  .resume-page--full .resume-projects { gap: 5.5pt; }
+  .resume-page--full .resume-sheet--page2 .resume-project + .resume-project { margin-top: 4pt; }
+  .resume-page--full .resume-project-heading strong { font-size: 9.1pt; }
+  .resume-page--full .resume-sheet--page2 .resume-project-heading strong { font-size: 8.8pt; }
   .resume-page--full .resume-full-scope,
-  .resume-page--full .resume-section > .resume-training-date { font-size: 9pt; }
+  .resume-page--full .resume-section > .resume-training-date { font-size: 8pt; }
 }

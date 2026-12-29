@@ -10,7 +10,7 @@ export interface ResumeProjectItem {
 }
 
 export const resumeSummary =
-  "具备从 STM32 寄存器/Bootloader 底层固件到多电机整车电控与 ROS 2 实车 3D 导航的独立闭环交付能力。独立开发 RM2026 步兵 9 路电机电控（全国16强/32强）与 RM2027 哨兵实车边转边导航，带队获 AIC 智慧社区全国二等奖，向 Nanopb（嵌入式 C）与 Gazebo Sim（CMake）上游合入 2 项 PR。实习时间与周期可配合公司要求。";
+  "具备从 STM32 寄存器/Bootloader 底层固件到多电机整车电控与 ROS 2 实车 3D 导航的独立闭环交付能力。独立开发 RM2026 步兵 9 路电机电控（全国16强/32强）与 RM2027 哨兵实车边转边导航，带队获 AIC 智慧社区全国二等奖，向 cantools、Nanopb 与 Gazebo Sim 上游合入 3 项 PR。实习时间与周期可配合公司要求。";
 
 export const resumeEducationMeta =
   "核心实践：C/C++、STM32 底层固件与 FreeRTOS 实时控制、ROS / ROS 2 自主导航、Linux 交叉编译与离线回归";

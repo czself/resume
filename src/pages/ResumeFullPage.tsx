@@ -198,7 +198,7 @@ export function ResumeFullPage() {
       </div>
 
       <p className="resume-note no-print">
-        完整经历版展开重装八电机底盘、双开源 PR 与实车验证细节。<Link to="/resume">一页投递版</Link>与
+        完整经历版展开重装八电机底盘、三项上游开源 PR 与实车验证细节。<Link to="/resume">一页投递版</Link>与
         <Link to="/projects">项目档案</Link>也可分别查看。
       </p>
     </div>

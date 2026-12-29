@@ -5,7 +5,7 @@
 我在 RoboMaster 项目中做整车电控与自主导航。这个站点把机器人项目、实车记录、开源贡献和可下载简历放在一起。
 
 - **机器人项目。** 从 [RM2027 哨兵](https://czself.github.io/resume/#/projects/rm2027-sentinel)查看三维定位和边转边导航，从 [RM2026 步兵](https://czself.github.io/resume/#/projects/rm2026-infantry)查看九路电机控制、双轴云台和联调过程。
-- **已合并的开源贡献。** [Nanopb #1259](https://github.com/nanopb/nanopb/pull/1259) 修复嵌套遍历出错后的状态恢复问题。[Gazebo Sim #4162](https://github.com/gazebosim/gz-sim/pull/4162) 让 8 个系统的插件与单测复用目标文件。
+- **已合并的开源贡献。** [cantools #939](https://github.com/cantools/cantools/pull/939) 修复未缩放 CAN 整数信号生成的 C 编解码走浮点丢精度问题。[Nanopb #1259](https://github.com/nanopb/nanopb/pull/1259) 修复嵌套遍历出错后的状态恢复问题。[Gazebo Sim #4162](https://github.com/gazebosim/gz-sim/pull/4162) 让 8 个系统的插件与单测复用目标文件。
 - **简历导出。** 网页共享[项目数据](src/data/projects.ts)和[开源贡献记录](src/data/open-source.ts)，提供一页和两页两种 A4 排版。每版都可打印，另附 PDF 和可编辑 Word 文件。
 
 ## 技术栈与内容架构

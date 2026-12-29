@@ -299,7 +299,7 @@
 }
 
 @media print {
-  @page { size: A4; margin: 9mm 10.5mm; }
+  @page { size: A4; margin: 7.5mm 9.5mm; }
   html, body { background: #fff !important; }
   .resume-page { padding: 0 !important; max-width: none !important; }
   .resume-full-sheets { display: block; }
@@ -366,28 +366,28 @@
   .resume-sheet--page2 .resume-skills p { font-size: 8.05pt; line-height: 1.31; }
 
   /* Tighter calibration specifically for strictly 1-page resume */
-  .resume-page:not(.resume-page--full) .resume-sheet { padding-top: 4.5pt; }
-  .resume-page:not(.resume-page--full) .resume-header { gap: 3pt; padding-bottom: 4.5pt; }
-  .resume-page:not(.resume-page--full) .resume-header h1 { font-size: 18.5pt; }
-  .resume-page:not(.resume-page--full) .resume-tagline { font-size: 8.8pt; }
-  .resume-page:not(.resume-page--full) .resume-contact-inline { font-size: 7.9pt; }
-  .resume-page:not(.resume-page--full) .resume-summary-section { padding-top: 4.5pt !important; }
-  .resume-page:not(.resume-page--full) .resume-summary-text { padding: 3.5pt 7pt; font-size: 8.2pt; line-height: 1.34; }
-  .resume-page:not(.resume-page--full) .resume-section { padding-top: 5pt; }
-  .resume-page:not(.resume-page--full) .resume-section h2 { margin-bottom: 3pt; padding-bottom: 2pt; font-size: 9.2pt; }
-  .resume-page:not(.resume-page--full) .resume-education { font-size: 8.6pt; }
-  .resume-page:not(.resume-page--full) .resume-edu-meta { font-size: 7.9pt; line-height: 1.28; }
-  .resume-page:not(.resume-page--full) .resume-project + .resume-project { margin-top: 4.5pt; }
-  .resume-page:not(.resume-page--full) .resume-project-heading strong { font-size: 8.8pt; }
-  .resume-page:not(.resume-page--full) .resume-project-role { font-size: 7.9pt; }
-  .resume-page:not(.resume-page--full) .resume-project-repo { font-size: 7.4pt; }
-  .resume-page:not(.resume-page--full) .resume-project-period { font-size: 7.8pt; }
-  .resume-page:not(.resume-page--full) .resume-project-stack { margin-bottom: 1.5pt; font-size: 7.4pt; }
+  .resume-page:not(.resume-page--full) .resume-sheet { padding-top: 4pt; }
+  .resume-page:not(.resume-page--full) .resume-header { gap: 2.5pt; padding-bottom: 4pt; }
+  .resume-page:not(.resume-page--full) .resume-header h1 { font-size: 18pt; }
+  .resume-page:not(.resume-page--full) .resume-tagline { font-size: 8.6pt; }
+  .resume-page:not(.resume-page--full) .resume-contact-inline { font-size: 7.8pt; }
+  .resume-page:not(.resume-page--full) .resume-summary-section { padding-top: 4pt !important; }
+  .resume-page:not(.resume-page--full) .resume-summary-text { padding: 3pt 6.5pt; font-size: 7.95pt; line-height: 1.3; }
+  .resume-page:not(.resume-page--full) .resume-section { padding-top: 4.2pt; }
+  .resume-page:not(.resume-page--full) .resume-section h2 { margin-bottom: 2.5pt; padding-bottom: 1.5pt; font-size: 9pt; }
+  .resume-page:not(.resume-page--full) .resume-education { font-size: 8.4pt; }
+  .resume-page:not(.resume-page--full) .resume-edu-meta { font-size: 7.8pt; line-height: 1.26; }
+  .resume-page:not(.resume-page--full) .resume-project + .resume-project { margin-top: 3.6pt; }
+  .resume-page:not(.resume-page--full) .resume-project-heading strong { font-size: 8.6pt; }
+  .resume-page:not(.resume-page--full) .resume-project-role { font-size: 7.8pt; }
+  .resume-page:not(.resume-page--full) .resume-project-repo { font-size: 7.3pt; }
+  .resume-page:not(.resume-page--full) .resume-project-period { font-size: 7.7pt; }
+  .resume-page:not(.resume-page--full) .resume-project-stack { margin-bottom: 1.2pt; font-size: 7.3pt; }
   .resume-page:not(.resume-page--full) .resume-project ul,
-  .resume-page:not(.resume-page--full) .resume-oss-compact { font-size: 8.2pt; line-height: 1.32; }
+  .resume-page:not(.resume-page--full) .resume-oss-compact { font-size: 7.95pt; line-height: 1.28; }
   .resume-page:not(.resume-page--full) .resume-project li,
-  .resume-page:not(.resume-page--full) .resume-oss-compact li { margin-bottom: 1pt; }
+  .resume-page:not(.resume-page--full) .resume-oss-compact li { margin-bottom: 0.8pt; }
   .resume-page:not(.resume-page--full) .resume-award-cell,
   .resume-page:not(.resume-page--full) .resume-campus-compact p,
-  .resume-page:not(.resume-page--full) .resume-skills p { font-size: 8.2pt; line-height: 1.32; }
+  .resume-page:not(.resume-page--full) .resume-skills p { font-size: 7.95pt; line-height: 1.28; }
 }

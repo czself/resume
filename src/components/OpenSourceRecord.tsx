@@ -1,11 +1,16 @@
 import { Link } from "react-router";
-import { gazeboContribution as contribution, nanopbContribution } from "../data/open-source";
+import { cantoolsContribution, gazeboContribution as contribution, nanopbContribution } from "../data/open-source";
 
 export function OpenSourceRecord() {
   return <section className="record-section upstream-record" aria-labelledby="upstream-record-title">
     <div className="record-description">
       <p className="section-label">03 / UPSTREAM VALIDATION</p>
       <h2 id="upstream-record-title" tabIndex={-1}>开源贡献与回归测试</h2>
+      <p>cantools PR #939 于 {cantoolsContribution.mergedDate} 合入 master。未缩放 CAN 整数信号（scale=1, offset=0）的 C 编解码与范围检查全面改用原生整数类型并保留位宽饱和与兼容选项，通过 781 项 Python 测试与 40 项 C 测试（x86-64 &amp; QEMU ARM32）。</p>
+      <div className="record-links">
+        <a className="button button-primary" href={cantoolsContribution.url} target="_blank" rel="noreferrer">cantools PR #939 ↗</a>
+        <Link className="text-link" to={"/projects/" + cantoolsContribution.slug}>查看代码生成与验证 ↗</Link>
+      </div>
       <p>Nanopb PR #1259 于 {nanopbContribution.mergedDate} 合入 master。回归测试先触发子消息回调失败，再触发嵌套超限，检查栈帧和字段迭代器是否恢复。放宽上限后，使用原状态重试成功。</p>
       <div className="record-links">
         <a className="button button-primary" href={nanopbContribution.url} target="_blank" rel="noreferrer">Nanopb PR #1259 ↗</a>

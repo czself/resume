@@ -11,7 +11,7 @@ export function ResumeNavigation() {
       <nav aria-label="选择简历版本">
         <NavLink end to="/resume" className={({ isActive }) => (isActive ? "resume-version is-active" : "resume-version")}>
           <span>01 / 一页投递版</span>
-          <strong>RM 全栈 · Bootloader/OTA · 双开源 PR</strong>
+          <strong>RM 全栈 · Bootloader/OTA · 三项上游 PR</strong>
         </NavLink>
         <NavLink to="/resume/full" className={({ isActive }) => (isActive ? "resume-version is-active" : "resume-version")}>
           <span>02 / 两页完整经历版</span>

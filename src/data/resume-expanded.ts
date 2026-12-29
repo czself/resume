@@ -1,7 +1,7 @@
 import type { ResumeProjectItem } from "./resume";
 
 export const expandedSummary =
-  "具备从 STM32 寄存器/Bootloader 底层固件、FreeRTOS 多电机整车电控到 ROS / ROS 2 实车 3D 激光导航的独立闭环交付能力。独立开发 RM2026 步兵 9 路电机电控（1v1 全国16强 / 3v3 全国32强）、RM2027 哨兵实车 3D 边转边导航（5–6 cm 首锁、0.08 s 相位超前解耦）与 RM2027 重装八电机底盘控制系统；带队获 AIC 智慧社区全国二等奖；向 Nanopb（嵌入式 C）与 Gazebo Sim（CMake）上游合入 2 项 PR。实习时间与周期可配合公司要求。";
+  "具备从 STM32 寄存器/Bootloader 底层固件、FreeRTOS 多电机整车电控到 ROS / ROS 2 实车 3D 激光导航的独立闭环交付能力。独立开发 RM2026 步兵 9 路电机电控（1v1 全国16强 / 3v3 全国32强）、RM2027 哨兵实车 3D 边转边导航（5–6 cm 首锁、0.08 s 相位超前解耦）与 RM2027 重装八电机底盘控制系统；带队获 AIC 智慧社区全国二等奖；向 cantools（CAN C 代码生成）、Nanopb（嵌入式 C）与 Gazebo Sim（CMake）上游合入 3 项 PR。实习时间与周期可配合公司要求。";
 
 export const expandedPage1Projects: ResumeProjectItem[] = [
   {

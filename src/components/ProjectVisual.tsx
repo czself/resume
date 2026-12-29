@@ -16,6 +16,7 @@ const visualLabels: Record<Project["visual"], string> = {
   knowledge: "KNOWLEDGE TOOL / RULE DESIGN",
   "build-reuse": "UPSTREAM CONTRIBUTION / PR #4162",
   "walk-state": "NANOPB / PR #1259",
+  "cantools-integers": "CANTOOLS / PR #939",
 };
 
 export function ProjectVisual({ project, compact = false }: Props) {
@@ -130,6 +131,17 @@ export function ProjectVisual({ project, compact = false }: Props) {
           <div className="firmware-foot">REGISTERS <b>↔</b> HAL <i>·</i> 68 LESSONS · IAP &amp; MULTICHANNEL OTA</div>
         </div>
       )}
+      {project.visual === "cantools-integers" && (
+        <div className="knowledge-map">
+          <span>c_source · scale=1, offset=0 原生整数代码生成</span>
+          <div className="knowledge-stages">
+            <div>原生整数类型<small>消除浮点截断</small></div>
+            <div>位宽饱和钳位<small>纯整数比较</small></div>
+            <div>跨架构回归<small>781 Py · 40 C</small></div>
+          </div>
+          <p>x86-64 与 QEMU ARM32 双架构通过 · 保留 --no-exact-integers 兼容</p>
+        </div>
+      )}
       {project.visual === "walk-state" && (
         <div className="knowledge-map">
           <span>pb_walk() · 同一状态下的回归测试</span>
@@ -159,7 +171,15 @@ export function ProjectVisual({ project, compact = false }: Props) {
           <div className="terminal-status"><span>RUST</span><span>UTF-8</span><span>LINE 03 : COL 01</span></div>
         </div>
       )}
-      {!compact && <div className="schematic-caption">{project.visual === "walk-state" ? "common_unittests · 回归测试流程" : "结构示意图，非实机照片"}</div>}
+      {!compact && (
+        <div className="schematic-caption">
+          {project.visual === "walk-state"
+            ? "common_unittests · 回归测试流程"
+            : project.visual === "cantools-integers"
+              ? "cantools c_source · 整数代码生成与回归验证"
+              : "结构示意图，非实机照片"}
+        </div>
+      )}
     </div>
   );
 }

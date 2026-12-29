@@ -1,4 +1,5 @@
 import type { Project } from "./types";
+import { cantoolsProject } from "./cantools-project";
 import { gazeboProject } from "./gazebo-project";
 import { heavyChassisProject } from "./heavy-project";
 import { nanopbProject } from "./nanopb-project";
@@ -543,6 +544,7 @@ export const projects: Project[] = [
       },
     ],
   },
+  cantoolsProject,
   nanopbProject,
   gazeboProject,
 ];

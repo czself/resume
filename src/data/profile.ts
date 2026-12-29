@@ -5,7 +5,7 @@ export const profile = {
   role: "嵌入式 · 机器人电控",
   headline: "嵌入式软件 / 机器人电控实习",
   introduction:
-    "独立完成 RM2026 步兵 9 路电机整车电控（全国16强/32强）与 RM2027 哨兵实车 3D 激光定位及边转边导航。使用 STM32、FreeRTOS 开发固件，通过 ROS / ROS 2 完成实车导航。Nanopb 和 Gazebo Sim 已合并我提交的遍历状态修复和构建优化。",
+    "独立完成 RM2026 步兵 9 路电机整车电控（全国16强/32强）与 RM2027 哨兵实车 3D 激光定位及边转边导航。使用 STM32、FreeRTOS 开发固件，通过 ROS / ROS 2 完成实车导航。cantools、Nanopb 与 Gazebo Sim 均已合入我提交的上游 PR。",
   education: "豫章师范学院 · 软件工程本科（在读）",
   graduation: "2025 - 2029",
   classYear: "2029届",

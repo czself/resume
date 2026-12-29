@@ -4,14 +4,15 @@ import { ControlExplorer } from "../components/ControlExplorer";
 import { TrainingCertificate } from "../components/TrainingCertificate";
 import { publicAsset, resumeDocumentVersion } from "../data/assets";
 import { campusExperience, certifications } from "../data/achievements";
-import { gazeboContribution, nanopbContribution } from "../data/open-source";
+import { cantoolsContribution, gazeboContribution, nanopbContribution } from "../data/open-source";
 import { profile } from "../data/profile";
+import { portfolioProjects } from "../data/projects";
 
 const proofLedger = [
   { metric: "5–6 cm", title: "RM2027 哨兵实车首锁", note: "15.9 kg 倒装 Mid-360 · 0.08 s 边转边导航" },
   { metric: "8 轴 CAN1", title: "RM2027 重装八电机底盘", note: "四连杆逐轴串级 · 378 项工况回归" },
   { metric: "16强 / 32强", title: "RoboMaster 步兵电控", note: "9 路电机 FreeRTOS 整车独立交付" },
-  { metric: "2 PRs", title: "上游开源主干已合入", note: "Nanopb #1259 (C) · Gazebo Sim #4162" },
+  { metric: "3 PRs", title: "上游开源主干已合入", note: "cantools #939 · Nanopb #1259 · gz-sim #4162" },
   { metric: "全国二等", title: "AIC 智慧社区实车巡检", note: "省赛一等奖 · 76 项离线单测验证" },
 ] as const;
 
@@ -80,7 +81,7 @@ export function HomePage() {
             <p className="ed-lead">
               豫章师范学院软件工程本科（2029届）。独立交付 <strong>RM2026 步兵 9 路整车电控</strong>、
               <strong>RM2027 哨兵实车 3D 边转边导航</strong> 与 <strong>RM2027 重装八电机底盘</strong>，
-              向 <strong>Nanopb</strong> 与 <strong>Gazebo Sim</strong> 上游合入 2 项 PR，独立编写并验证 68 讲 STM32 双轨与 OTA 课程。
+              向 <strong>cantools</strong>、<strong>Nanopb</strong> 与 <strong>Gazebo Sim</strong> 上游合入 3 项 PR，独立编写并验证 68 讲 STM32 双轨与 OTA 课程。
               {profile.location}，{profile.internshipSchedule}。
             </p>
             <div className="ed-actions">
@@ -95,7 +96,7 @@ export function HomePage() {
                 在线简历
               </Link>
               <Link className="ed-btn ed-btn--ghost" to="/projects">
-                全部 8 个项目 <span aria-hidden="true">→</span>
+                全部 {portfolioProjects.length} 个项目 <span aria-hidden="true">→</span>
               </Link>
             </div>
             <div className="ed-contact-strip">
@@ -160,7 +161,7 @@ export function HomePage() {
             <h2 id="projects-heading">代表工程作品</h2>
           </div>
           <div className="ed-section-links">
-            <Link to="/projects">全部 8 个项目档案 →</Link>
+            <Link to="/projects">全部 {portfolioProjects.length} 个项目档案 →</Link>
             <Link to="/evidence">测试与回归记录 →</Link>
           </div>
         </div>
@@ -311,13 +312,28 @@ export function HomePage() {
         <div className="ed-oss-grid">
           <article className="ed-oss-card">
             <div className="ed-oss-top">
+              <span className="ed-tag ed-tag--emerald">MERGED · {cantoolsContribution.mergedDate}</span>
+              <a href={cantoolsContribution.url} target="_blank" rel="noreferrer">
+                {cantoolsContribution.repository} PR #{cantoolsContribution.pr} ↗
+              </a>
+            </div>
+            <h3>
+              <Link to={"/projects/" + cantoolsContribution.slug}>cantools · CAN C 整数零截断</Link>
+            </h3>
+            <p>
+              针对 <code>scale=1, offset=0</code> 的未缩放 CAN 整数信号，将生成的 <code>encode</code>/<code>decode</code> 与范围检查改用原生整数类型替代浮点并保留位宽饱和与 <code>--no-exact-integers</code> 兼容开关；通过 <strong>781 项 Python</strong> 与 <strong>40 项 C</strong> 单测（x86-64 &amp; QEMU ARM32）。
+            </p>
+          </article>
+
+          <article className="ed-oss-card">
+            <div className="ed-oss-top">
               <span className="ed-tag ed-tag--emerald">MERGED · {nanopbContribution.mergedDate}</span>
               <a href={nanopbContribution.url} target="_blank" rel="noreferrer">
                 {nanopbContribution.repository} PR #{nanopbContribution.pr} ↗
               </a>
             </div>
             <h3>
-              <Link to={"/projects/" + nanopbContribution.slug}>Nanopb · 嵌入式 C 嵌套遍历状态修复</Link>
+              <Link to={"/projects/" + nanopbContribution.slug}>Nanopb · C 嵌套遍历状态修复</Link>
             </h3>
             <p>
               定位并修复 <code>pb_walk()</code> 嵌套遍历失败后调用方字段迭代器与栈帧未恢复问题：按入口深度复用 <code>PB_WALK_OUT</code> 退栈逻辑且不改公开结构体，分配栈帧前先校验 <code>max_depth</code>；回归测试验证同状态重试并在禁用动态内存/递归配置下全量通过。
@@ -332,7 +348,7 @@ export function HomePage() {
               </a>
             </div>
             <h3>
-              <Link to={"/projects/" + gazeboContribution.slug}>Gazebo Sim · CMake 对象库构建优化</Link>
+              <Link to={"/projects/" + gazeboContribution.slug}>Gazebo Sim · CMake 对象库优化</Link>
             </h3>
             <p>
               扩展 <code>gz_add_system</code> 的 <code>TEST_SOURCES</code>，以 PIC OBJECT library 让 8 个系统的插件与单元测试复用编译产物，并补齐 <code>PRIVATE_COMPILE_OPTIONS</code> 转发；通过 38 项单测与 43 项集成测试，维护者实测构建 wall/CPU 耗时降低 <strong>5%–7%</strong>。

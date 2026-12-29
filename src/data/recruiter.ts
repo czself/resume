@@ -37,6 +37,12 @@ export const recruiterProjects: Record<string, RecruiterProject> = {
     result: "原图位姿异步留存支持离线复盘；通过 19 项仿真 + 57 项实车源码单测获全国二等奖。",
     technologies: ["ROS Noetic", "MO-ASSEMBOTS-X", "红外 / 视觉", "76 项单测"],
   },
+  "cantools-unscaled-integers": {
+    role: "PR #939 已合入 master",
+    summary: "修复 CAN DBC 代码生成工具 cantools 中未缩放整数信号走浮点编解码导致低位截断的缺陷。",
+    result: "全位宽切原生整数并保留位宽饱和与兼容开关，781 项 Python 单测与 40 项 C 测试（x86-64 / QEMU ARM32）通过。",
+    technologies: ["CAN / DBC", "C Codegen", "Python", "QEMU ARM32"],
+  },
   "nanopb-walk-state": {
     role: "PR #1259 已合入 master",
     summary: "修复嵌入式 Protobuf 库 pb_walk() 嵌套遍历失败后调用方字段迭代器与栈帧未恢复的缺陷。",
