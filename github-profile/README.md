@@ -26,7 +26,7 @@
 ## 更多仓库
 
 - [Qt / Python 桌面项目合集](https://github.com/czself/my-projects)
-- [YZ Control 战队官网](https://github.com/czself/robot_wed_team)
+- [YZ Control 战队官网](https://github.com/czself/robot_web_team)
 - [Gitee 课程与机器人项目](https://gitee.com/sz___sz)
 
 ## 联系
